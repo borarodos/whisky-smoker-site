@@ -172,8 +172,8 @@ export const site = {
       { name: 'Case', value: '63 × 33 × 13 cm', sub: '6–7 kg in total' },
     ],
     form: {
-      // TODO: Web3Forms access key tied to Bora's e-mail address (https://web3forms.com)
-      accessKey: '',
+      // Web3Forms key for contact@whiskysmokermachine.com. Public by design: it only lets this form send to that inbox.
+      accessKey: '408176e2-2bde-49aa-a48c-98ee7f126ec2',
       subject: 'New Whisky Smoker request',
       fields: {
         name: 'Full name',
