@@ -25,6 +25,10 @@ const { title = site.meta.title, description = site.meta.description } = Astro.p
     <slot name="head" />
     <script is:inline>
       document.documentElement.classList.add('js');
+      // A refresh always starts at the hero, not where the browser last was.
+      // Links with an anchor (e.g. /#request) still open at that section.
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (!location.hash) window.scrollTo(0, 0);
       // Scroll-driven layouts (ritual stage, craft, machine) only when motion is welcome.
       if (matchMedia('(prefers-reduced-motion: no-preference)').matches) document.documentElement.classList.add('motion-ok');
     </script>
