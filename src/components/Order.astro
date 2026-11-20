@@ -123,7 +123,6 @@ const aromas = site.aromas.list;
           <button class="btn btn--solid" type="submit" data-label={f.submit} data-sending={f.sending}>{f.submit}</button>
           <p class="form__error" role="alert" hidden>{f.error}</p>
         </div>
-        {!f.accessKey && <p class="todo">TODO: Web3Forms access key (site.ts → order.form.accessKey). Until then the form only simulates sending.</p>}
       </form>
 
       <div class="thanks" data-thanks hidden tabindex="-1">

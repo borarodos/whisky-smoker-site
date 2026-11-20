@@ -22,7 +22,6 @@ const ready = Boolean(f.src);
       </button>
       <h2 class="title film__title" data-reveal="3">{f.title}</h2>
       {!ready && <p class="label label--dim">{f.soon}</p>}
-      {!ready && <p class="todo">TODO: film placeholder — run scripts/encode-film.sh and set film.src</p>}
     </div>
     {
       ready && (
