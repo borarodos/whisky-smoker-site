@@ -1,0 +1,8 @@
+// Cloudflare Workers: serves the built static site from dist/ (no server code).
+{
+  "name": "whisky-smoker-site",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
