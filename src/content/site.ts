@@ -8,8 +8,7 @@ export const site = {
     title: 'Whisky Smoker · Premium Edition',
     description:
       'A handmade smoker in aged solid walnut. Smoke your whisky under glass, made to order and prepared in your name.',
-    // TODO: final domain (currently *.pages.dev)
-    url: 'https://whisky-smoker.pages.dev',
+    url: 'https://whiskysmokermachine.com',
   },
 
   nav: {
