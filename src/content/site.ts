@@ -59,7 +59,7 @@ export const site = {
   },
 
   craft: {
-    // Placeholder photo (src/assets/photos/craft.jpg) until the workshop shoot.
+    // Photo: src/assets/photos/craft.jpg (from Photos-Edited/proccess.jpg, see scripts/import-edited.mjs).
     title: 'Crafted by hand',
     text: 'Every body is shaped and finished by hand from aged solid walnut.',
   },
@@ -91,7 +91,7 @@ export const site = {
       'Walnut smoker body with mechanism',
       'Glass dome',
       'Torch',
-      'Three tins of wood chips',
+      'Three jars of wood chips',
       'Personal plate',
     ],
     note: 'A black carry case with the logo laser-engraved on the lid, foam-lined inside. T-shaped metal handles lift the mechanism out of its walnut housing.',
@@ -108,35 +108,40 @@ export const site = {
   aromas: {
     label: 'The aromas',
     title: 'Choose three.',
-    text: 'Each case comes with three tins of wood chips. You choose them from five.',
+    text: 'Each case comes with three jars of wood chips. You choose them from five.',
     list: [
       {
         n: 'I',
         wood: 'Cherry Wood',
+        image: 'aroma-cherry-cinnamon',
         note: '& Cinnamon',
         text: 'Warm, subtly sweet and gently spiced. Adds depth and a comforting aromatic character to your drink.',
       },
       {
         n: 'II',
         wood: 'Cherry Wood',
+        image: 'aroma-cherry-orange',
         note: '& Orange',
         text: 'Smooth, fruity and lightly citrusy. Creates a balanced aroma with a fresh, inviting finish.',
       },
       {
         n: 'III',
         wood: 'Apple Wood',
+        image: 'aroma-apple-orange',
         note: '& Orange',
         text: 'Light, delicate and refreshing. Brings together soft fruity notes and a bright citrus touch.',
       },
       {
         n: 'IV',
         wood: 'Oak Wood',
+        image: 'aroma-oak-orange',
         note: '& Orange',
         text: 'Rich, deep and distinctly woody. Balanced with fresh orange notes for a bold, layered aroma.',
       },
       {
         n: 'V',
         wood: 'Almond Wood',
+        image: 'aroma-almond',
         note: 'Mild flavour',
         text: 'Soft, subtle and delicate. Offers a gentle smoky touch that allows the drink’s natural character to shine.',
       },

@@ -252,7 +252,7 @@ function setupEntrances() {
   });
 
   // Clip reveal: photos open from the bottom while easing back from a slight zoom.
-  const photos = $$('.case__media, .personal__img, .aromas__media');
+  const photos = $$('.case__media, .personal__img');
   unreveal([...photos, ...photos.map((p) => p.closest('figure')).filter(Boolean)] as Element[]);
   photos.forEach((el) => {
     const img = $('img', el);

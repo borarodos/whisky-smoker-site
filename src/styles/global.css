@@ -266,14 +266,12 @@ button {
 
   /* Hover: lift */
   .case__media img,
-  .personal__img img,
-  .aromas__media img {
+  .personal__img img {
     transition: transform 900ms var(--ease);
   }
 
   .case__media:hover img,
-  .personal__img:hover img,
-  .aromas__media:hover img {
+  .personal__img:hover img {
     transform: scale(1.03);
   }
 }

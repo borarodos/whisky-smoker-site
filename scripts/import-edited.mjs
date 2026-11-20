@@ -20,6 +20,12 @@ export const map = {
   aromas: 'DSC01277',
   serve: '_B063548',
   'smoke-2': 'DSC01251',
+  craft: 'proccess',
+  'aroma-cherry-cinnamon': 'Chip-05-Cherry-Cinnamon',
+  'aroma-cherry-orange': 'Chip-03-Cherry-Orange',
+  'aroma-apple-orange': 'chip-01-apple-orange',
+  'aroma-oak-orange': 'Chip-04-Oak-Orange',
+  'aroma-almond': 'Chip-02-Almond-Mild',
 };
 for (const [slot, src] of Object.entries(map)) {
   const info = await sharp(`${SRC}/${src}.jpg`).rotate().resize(2400, 2400, { fit: 'inside' })

@@ -4,21 +4,31 @@ import { site } from '../content/site';
 const a = site.aromas;
 ---
 
+<!--
+  Desktop: the five jars side by side in a grid (three per row on smaller laptops).
+  Phones / tablets: one aroma per row, its jar photo full width above the name.
+-->
 <section class="aromas section" id="aromas">
-  <div class="wrap aromas__grid">
-    <div class="aromas__side">
-      <p class="label" data-reveal>{a.label}</p>
-      <h2 class="display" data-reveal="2">{a.title}</h2>
-      <p class="lede" data-reveal="3">{a.text}</p>
-      <div class="aromas__media media" data-reveal="3">
-        <Photo name="aromas" alt="Black wood chip tins with gold labels" sizes="(max-width: 900px) 100vw, 34vw" />
+  <div class="wrap">
+    <header class="aromas__head">
+      <div class="aromas__titles">
+        <p class="label" data-reveal>{a.label}</p>
+        <h2 class="display" data-reveal="2">{a.title}</h2>
       </div>
-    </div>
+      <p class="lede aromas__lede" data-reveal="3">{a.text}</p>
+    </header>
 
     <ol class="aromas__list" role="list">
       {
         a.list.map((x, i) => (
           <li class="aroma" data-reveal={String((i % 3) + 1)}>
+            <div class="aroma__photo media">
+              <Photo
+                name={x.image}
+                alt={`Jar of ${x.wood} ${x.note} wood chips`}
+                sizes="(max-width: 900px) 92vw, (max-width: 1199px) 30vw, 270px"
+              />
+            </div>
             <span class="aroma__n label">{x.n}</span>
             <span class="aroma__wood">{x.wood}</span>
             <span class="aroma__note">{x.note}</span>
@@ -46,55 +56,44 @@ const a = site.aromas;
     background: var(--bg-raise);
   }
 
-  .aromas__grid {
+  .aromas__head {
     display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
-    gap: clamp(48px, 8vw, 128px);
-    align-items: start;
+    grid-template-columns: 1fr minmax(0, 380px);
+    gap: 24px clamp(40px, 8vw, 128px);
+    align-items: end;
+    margin-bottom: clamp(48px, 6vw, 88px);
   }
 
-  .aromas__side {
+  .aromas__titles {
     display: grid;
-    gap: 28px;
+    gap: 24px;
     justify-items: start;
-    position: sticky;
-    top: 120px;
   }
 
-  .aromas__media {
-    width: 100%;
-    max-width: 380px;
-    aspect-ratio: 4 / 5;
-    margin-top: 12px;
+  .aromas__lede {
+    margin: 0;
   }
 
   .aromas__list {
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 1px solid var(--line);
   }
 
-  .aroma {
-    display: grid;
-    grid-template-columns: 64px 1fr;
-    grid-template-rows: auto auto;
-    column-gap: 16px;
-    row-gap: 6px;
-    padding: clamp(32px, 4vw, 52px) 0;
-    border-bottom: 1px solid var(--line);
+  .aroma__photo :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .aroma__n {
-    grid-row: 1 / span 2;
-    padding-top: 0.9em;
+    color: var(--gold);
   }
 
   .aroma__wood {
     font-family: var(--serif);
     font-weight: 300;
-    font-size: clamp(38px, 4.2vw, 64px);
-    line-height: 1;
+    line-height: 1.05;
     letter-spacing: -0.01em;
   }
 
@@ -102,20 +101,128 @@ const a = site.aromas;
     font-family: var(--serif);
     font-style: italic;
     font-weight: 300;
-    font-size: clamp(22px, 2vw, 30px);
     color: var(--gold);
     line-height: 1.2;
   }
 
   .aroma__text {
-    grid-column: 2;
-    margin: 10px 0 0;
-    max-width: 46ch;
+    margin: 0;
     color: var(--ink-2);
-    font-size: 15px;
   }
 
-  /* Where the chips come from */
+  /* ---------- Desktop: grid of jars ---------- */
+  @media (min-width: 901px) {
+    .aromas__list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(48px, 5vw, 72px) clamp(16px, 1.8vw, 28px);
+    }
+
+    .aroma {
+      display: grid;
+      align-content: start;
+      gap: 6px;
+    }
+
+    .aroma__photo {
+      aspect-ratio: 3 / 4;
+      margin-bottom: 18px;
+    }
+
+    .aroma__photo :global(img) {
+      transition: transform 900ms var(--ease);
+    }
+
+    .aroma:hover .aroma__photo :global(img) {
+      transform: scale(1.03);
+    }
+
+    .aroma__n {
+      margin-bottom: 4px;
+    }
+
+    .aroma__wood {
+      font-size: clamp(28px, 2.3vw, 34px);
+    }
+
+    .aroma__note {
+      font-size: clamp(19px, 1.5vw, 22px);
+    }
+
+    .aroma__text {
+      margin-top: 10px;
+      font-size: 14px;
+      max-width: 34ch;
+    }
+  }
+
+  /* Wide screens: all five in one row. */
+  @media (min-width: 1200px) {
+    .aromas__list {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------- Phones / tablets: one aroma per row, photo on top ---------- */
+  @media (max-width: 900px) {
+    .aromas__head {
+      grid-template-columns: 1fr;
+    }
+
+    .aromas__list {
+      border-top: 1px solid var(--line);
+    }
+
+    .aroma {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      column-gap: 16px;
+      row-gap: 6px;
+      padding: clamp(32px, 4vw, 52px) 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .aroma__photo {
+      grid-column: 1 / -1;
+      grid-row: 1;
+      aspect-ratio: 4 / 5;
+      margin-bottom: 22px;
+    }
+
+    .aroma__n {
+      grid-row: 2 / span 2;
+      padding-top: 0.9em;
+    }
+
+    .aroma__wood {
+      grid-column: 2;
+      grid-row: 2;
+      font-size: clamp(38px, 4.2vw, 64px);
+      line-height: 1;
+    }
+
+    .aroma__note {
+      grid-column: 2;
+      grid-row: 3;
+      font-size: clamp(22px, 2vw, 30px);
+    }
+
+    .aroma__text {
+      grid-column: 2;
+      grid-row: 4;
+      margin-top: 10px;
+      max-width: 46ch;
+      font-size: 15px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .aroma {
+      grid-template-columns: 40px 1fr;
+    }
+  }
+
+  /* ---------- Where the chips come from ---------- */
   .source {
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
@@ -157,24 +264,8 @@ const a = site.aromas;
   }
 
   @media (max-width: 900px) {
-    .aromas__grid,
     .source {
       grid-template-columns: 1fr;
-    }
-
-    .aromas__side {
-      position: static;
-    }
-
-    .aromas__media {
-      max-width: none;
-      aspect-ratio: 4 / 3;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .aroma {
-      grid-template-columns: 40px 1fr;
     }
   }
 </style>
