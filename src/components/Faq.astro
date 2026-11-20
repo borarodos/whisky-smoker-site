@@ -1,0 +1,135 @@
+---
+import { site } from '../content/site';
+const f = site.faq;
+---
+
+<section class="faq section" id="faq">
+  <div class="wrap faq__grid">
+    <div class="faq__head">
+      <p class="label" data-reveal>{f.label}</p>
+      <h2 class="title" data-reveal="2">{f.title}</h2>
+    </div>
+    <div class="faq__list" data-reveal="2">
+      {
+        f.items.map((item) => (
+          <details class="qa">
+            <summary>
+              <span>{item.q}</span>
+              <span class="qa__icon" aria-hidden="true" />
+            </summary>
+            <div class="qa__a">
+              {item.a.map((p) => <p>{p}</p>)}
+              {item.todo && <p class="todo">{item.todo}</p>}
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    border-top: 1px solid var(--line);
+  }
+
+  .faq__grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(40px, 8vw, 128px);
+  }
+
+  .faq__head {
+    display: grid;
+    gap: 24px;
+    align-content: start;
+  }
+
+  .faq__list {
+    border-top: 1px solid var(--line);
+  }
+
+  .qa {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .qa summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    padding: 26px 0;
+    cursor: pointer;
+    font-family: var(--serif);
+    font-size: clamp(22px, 1.9vw, 27px);
+    line-height: 1.25;
+    transition: color 500ms var(--ease);
+  }
+
+  .qa summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .qa summary:hover {
+    color: var(--gold);
+  }
+
+  .qa__icon {
+    position: relative;
+    flex: 0 0 14px;
+    height: 14px;
+  }
+
+  .qa__icon::before,
+  .qa__icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 14px;
+    height: 1px;
+    background: var(--gold);
+    transition: opacity 500ms var(--ease);
+  }
+
+  .qa__icon::after {
+    transform: rotate(90deg);
+  }
+
+  .qa[open] .qa__icon::after {
+    opacity: 0;
+  }
+
+  .qa__a {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    padding: 0 0 30px;
+    color: var(--ink-2);
+    max-width: 56ch;
+  }
+
+  .qa[open] .qa__a {
+    animation: qaIn 900ms var(--ease);
+  }
+
+  .qa__a p {
+    margin: 0;
+  }
+
+  @keyframes qaIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .faq__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

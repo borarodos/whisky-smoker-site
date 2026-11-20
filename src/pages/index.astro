@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import Manifesto from '../components/Manifesto.astro';
+import Ritual from '../components/Ritual.astro';
+import Craft from '../components/Craft.astro';
+import Machine from '../components/Machine.astro';
+import Film from '../components/Film.astro';
+import Case from '../components/Case.astro';
+import Aromas from '../components/Aromas.astro';
+import Order from '../components/Order.astro';
+import Faq from '../components/Faq.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base>
+  <Nav />
+  <main>
+    <div class="intro">
+      <Hero />
+      <Manifesto />
+      <div class="intro__dwell" aria-hidden="true"></div>
+    </div>
+    <Ritual />
+    <Craft />
+    <Machine />
+    <Film />
+    <Case />
+    <Aromas />
+    <Order />
+    <Faq />
+  </main>
+  <Footer />
+</Base>

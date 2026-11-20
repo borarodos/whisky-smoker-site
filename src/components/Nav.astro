@@ -1,0 +1,118 @@
+---
+import { site } from '../content/site';
+---
+
+<header class="nav" data-nav>
+  <div class="nav__inner wrap">
+    <a href="#top" class="nav__mark" aria-label="Back to top">
+      <img src="/brand/whisky-smoker-logo.svg" alt="" width="620" height="384" />
+    </a>
+    <nav class="nav__links" aria-label="Sections">
+      <a href="#ritual">Ritual</a>
+      <a href="#machine">Machine</a>
+      <a href="#case">Case</a>
+      <a href="#aromas">Aromas</a>
+    </nav>
+    <a href="#request" class="nav__cta">{site.nav.cta}</a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    padding-top: env(safe-area-inset-top);
+    opacity: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(14 12 10 / 0.92), rgb(14 12 10 / 0.78));
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    border-bottom: 1px solid var(--line);
+    transition: opacity 900ms var(--ease);
+  }
+
+  .nav {
+    transition:
+      opacity 900ms var(--ease),
+      transform 700ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+
+  /* Tucks away while reading down, comes back as soon as you scroll up. */
+  .nav.is-tucked:not(:focus-within) {
+    transform: translateY(-100%);
+  }
+
+  .nav.is-on {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .nav__inner {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .nav__mark img {
+    height: 40px;
+    width: auto;
+  }
+
+  .nav__links {
+    display: flex;
+    gap: 40px;
+  }
+
+  .nav__links a,
+  .nav__cta {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    transition: color 500ms var(--ease);
+  }
+
+  .nav__links a:hover {
+    color: var(--ink);
+  }
+
+  .nav__cta {
+    color: var(--gold);
+    padding: 10px 0 10px 18px;
+    border-left: 1px solid var(--line-gold);
+  }
+
+  .nav__cta:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 860px) {
+    .nav__links {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Shown once the visitor is past the hero (the hero is sticky on desktop, so go by scroll depth).
+  const nav = document.querySelector('[data-nav]');
+  if (nav) {
+    let raf = 0;
+    let lastY = window.scrollY;
+    const check = () => {
+      raf = 0;
+      const y = window.scrollY;
+      nav.classList.toggle('is-on', y > window.innerHeight * 0.85);
+      if (Math.abs(y - lastY) > 6) {
+        nav.classList.toggle('is-tucked', y > lastY && y > window.innerHeight);
+        lastY = y;
+      }
+    };
+    window.addEventListener('scroll', () => (raf ||= requestAnimationFrame(check)), { passive: true });
+    check();
+  }
+</script>

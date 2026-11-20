@@ -1,0 +1,304 @@
+---
+import Photo from './Photo.astro';
+import { site } from '../content/site';
+const r = site.ritual;
+const total = String(r.steps.length).padStart(2, '0');
+---
+
+<!--
+  Desktop (with motion): the photo stays put on the left while the steps scroll on the right.
+  When the next step's text takes over, its photo fades in while growing from 70% to 100%;
+  the blurred backdrop crossfades to the same photo. Driven by scripts/motion.ts.
+  Phones / reduced motion: the original grid (strip on phones), each step with its own photo.
+-->
+<section class="ritual section" id="ritual" data-ritual>
+  <!-- Blurred copy of the current step's photo, filling the screen behind the stage. -->
+  <div class="ritual__backdrop" aria-hidden="true">
+    <div class="ritual__backdrop-pin">
+      {
+        r.steps.map((s, i) => (
+          <div class:list={['ritual__bd', { 'is-on': i === 0 }]} data-ritual-bd>
+            <Photo name={s.image} alt="" sizes="1280px" />
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="wrap">
+    <header class="ritual__head">
+      <p class="label" data-reveal>{r.label}</p>
+      <h2 class="title" data-reveal="2">{r.title}</h2>
+    </header>
+  </div>
+
+  <div class="ritual__stage">
+    <div class="ritual__photos" aria-hidden="true">
+      <div class="ritual__frame">
+        {
+          r.steps.map((s) => (
+            <div class="ritual__img media" data-ritual-img>
+              <Photo name={s.image} alt="" sizes="(max-width: 1440px) 32vw, 460px" />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <ol class="ritual__track" role="list">
+      {
+        r.steps.map((s, i) => (
+          <li class="step" data-ritual-step>
+            <div class="step__media media">
+              <Photo name={s.image} alt={s.title} sizes="(max-width: 760px) 80vw, (max-width: 1100px) 45vw, 30vw" />
+            </div>
+            <div class="step__body">
+              <p class="step__n">
+                {String(i + 1).padStart(2, '0')}/{total}
+              </p>
+              <h3 class="step__title">{s.title}</h3>
+              <p class="step__text">{s.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .ritual {
+    padding-top: 0;
+    overflow: clip;
+  }
+
+  .ritual__backdrop,
+  .ritual__photos {
+    display: none;
+  }
+
+  .ritual__head {
+    position: relative;
+    display: grid;
+    gap: 24px;
+    margin-bottom: clamp(56px, 8vw, 104px);
+  }
+
+  .ritual__track {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
+    max-width: calc(var(--max) + var(--gutter) * 2);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: clamp(20px, 2.4vw, 40px);
+    row-gap: clamp(72px, 9vw, 128px);
+  }
+
+  .step {
+    display: grid;
+    gap: 28px;
+    align-content: start;
+  }
+
+  .step:nth-child(3n + 2) {
+    margin-top: clamp(40px, 6vw, 96px);
+  }
+
+  .step__media {
+    aspect-ratio: 4 / 5;
+  }
+
+  .step__body {
+    display: grid;
+    gap: 10px;
+    max-width: 32ch;
+  }
+
+  .step__n {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 0.24em;
+    color: var(--gold);
+  }
+
+  .step__title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(26px, 2.2vw, 32px);
+    line-height: 1.1;
+  }
+
+  .step__text {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+
+  @media (max-width: 1100px) {
+    .ritual__track {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .step:nth-child(3n + 2) {
+      margin-top: 0;
+    }
+
+    .step:nth-child(2n) {
+      margin-top: clamp(40px, 8vw, 96px);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .ritual__track {
+      display: flex;
+      gap: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--gutter);
+      padding-bottom: 8px;
+      scrollbar-width: none;
+    }
+
+    .ritual__track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .step,
+    .step:nth-child(2n) {
+      flex: 0 0 78vw;
+      margin-top: 0;
+      scroll-snap-align: start;
+    }
+
+    .step:last-child {
+      margin-right: var(--gutter);
+    }
+  }
+
+  /* ---------------- Desktop sticky stage ---------------- */
+  @media (min-width: 1024px) {
+    :global(.motion-ok) .ritual {
+      --pw: clamp(340px, 28.4vw, 460px);
+      --ph: calc(var(--pw) * 530 / 409);
+      --pitch: max(50vh, 380px);
+      padding-top: clamp(96px, 9vw, 140px);
+    }
+
+    :global(.motion-ok) .ritual__backdrop {
+      display: block;
+      position: absolute;
+      inset: 0;
+      overflow: clip; /* not hidden: that would stop the sticky layer inside from sticking */
+      opacity: 0.3;
+      pointer-events: none;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 min(14%, 520px), #000 calc(100% - 420px), transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0, #000 min(14%, 520px), #000 calc(100% - 420px), transparent 100%);
+    }
+
+    :global(.motion-ok) .ritual__backdrop-pin {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100svh;
+    }
+
+    :global(.motion-ok) .ritual__bd {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 1000ms cubic-bezier(0.65, 0, 0.35, 1);
+    }
+
+    :global(.motion-ok) .ritual__bd.is-on {
+      opacity: 1;
+    }
+
+    :global(.motion-ok) .ritual__bd :global(img) {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(12px);
+      transform: scale(1.12);
+    }
+
+    :global(.motion-ok) .ritual__stage {
+      position: relative;
+      display: grid;
+      grid-template-columns: var(--pw) minmax(0, 478px);
+      column-gap: clamp(96px, 13.5vw, 194px);
+      justify-content: center;
+      padding-inline: var(--gutter);
+      margin-top: clamp(40px, 6vw, 120px);
+    }
+
+    :global(.motion-ok) .ritual__photos {
+      display: block;
+    }
+
+    :global(.motion-ok) .ritual__frame {
+      position: sticky;
+      top: calc(50vh - var(--ph) / 2);
+      width: var(--pw);
+      height: var(--ph);
+    }
+
+    :global(.motion-ok) .ritual__img {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      will-change: transform;
+    }
+
+    :global(.motion-ok) .ritual__img:not(:first-child) {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+
+    :global(.motion-ok) .ritual__track {
+      display: block;
+      padding: max(0px, calc(var(--ph) / 2 - var(--pitch) / 2)) 0;
+      margin: 0;
+      max-width: none;
+    }
+
+    :global(.motion-ok) .step,
+    :global(.motion-ok) .step:nth-child(n) {
+      display: flex;
+      align-items: center;
+      min-height: var(--pitch);
+      margin: 0;
+      opacity: 0.28;
+      transition: opacity 700ms var(--ease);
+    }
+
+    :global(.motion-ok) .step.is-active {
+      opacity: 1;
+    }
+
+    :global(.motion-ok) .step__media {
+      display: none;
+    }
+
+    :global(.motion-ok) .step__body {
+      max-width: none;
+    }
+
+    :global(.motion-ok) .step__n {
+      font-size: 25px;
+    }
+
+    :global(.motion-ok) .step__title {
+      font-weight: 300;
+      font-size: clamp(48px, 4.4vw, 64px);
+      line-height: 1.06;
+      letter-spacing: -0.005em;
+    }
+
+    :global(.motion-ok) .step__text {
+      font-size: 17px;
+    }
+  }
+</style>

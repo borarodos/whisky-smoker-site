@@ -1,0 +1,132 @@
+---
+import { getImage } from 'astro:assets';
+import Photo from './Photo.astro';
+// A frame from the film itself (scripts/encode-film.sh writes it): the smoke-filled dome.
+import poster from '../assets/photos/film-poster-frame.jpg';
+import { site } from '../content/site';
+const f = site.film;
+const posterImg = await getImage({ src: poster, width: 1920, format: 'webp' });
+const ready = Boolean(f.src);
+---
+
+<section class="film" id="film" aria-label={f.label}>
+  <div class="film__frame" data-film>
+    <div class="film__poster media">
+      <Photo name="film-poster-frame" alt="" sizes="100vw" position="50% 60%" />
+    </div>
+    <div class="film__shade" aria-hidden="true"></div>
+    <div class="film__ui wrap">
+      <p class="label" data-reveal>{f.label}</p>
+      <button class="film__play" type="button" aria-label="Play the film" disabled={!ready} data-reveal="2">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"></path></svg>
+      </button>
+      <h2 class="title film__title" data-reveal="3">{f.title}</h2>
+      {!ready && <p class="label label--dim">{f.soon}</p>}
+      {!ready && <p class="todo">TODO: film placeholder — run scripts/encode-film.sh and set film.src</p>}
+    </div>
+    {
+      ready && (
+        <video class="film__video" controls playsinline preload="none" poster={posterImg.src} hidden>
+          <source src={f.src} type="video/mp4" />
+        </video>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .film {
+    position: relative;
+  }
+
+  .film__frame {
+    position: relative;
+    height: min(92vh, 1000px);
+    min-height: 520px;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .film__poster {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .film__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse at 50% 50%, rgb(14 12 10 / 0.55), rgb(14 12 10 / 0.88) 70%),
+      linear-gradient(180deg, var(--bg) 0%, rgb(14 12 10 / 0) 18%, rgb(14 12 10 / 0) 80%, var(--bg) 100%);
+  }
+
+  .film__ui {
+    height: 100%;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    text-align: center;
+    gap: 28px;
+  }
+
+  .film__play {
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    border: 1px solid var(--gold-soft);
+    background: rgb(14 12 10 / 0.35);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition:
+      border-color 600ms var(--ease),
+      background-color 600ms var(--ease);
+  }
+
+  .film__play svg {
+    width: 26px;
+    margin-left: 4px;
+  }
+
+  .film__play:hover:not(:disabled) {
+    border-color: var(--gold);
+    background: rgb(184 155 98 / 0.14);
+  }
+
+  .film__play:disabled {
+    cursor: default;
+    opacity: 0.7;
+  }
+
+  .film__title {
+    max-width: 16ch;
+  }
+
+  .film__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    object-fit: contain;
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-film]').forEach((frame) => {
+    const btn = frame.querySelector<HTMLButtonElement>('.film__play');
+    const video = frame.querySelector<HTMLVideoElement>('.film__video');
+    if (!btn || !video) return;
+    btn.addEventListener('click', () => {
+      video.hidden = false;
+      video.muted = false;
+      video.play().catch(() => {});
+      video.focus();
+    });
+  });
+</script>

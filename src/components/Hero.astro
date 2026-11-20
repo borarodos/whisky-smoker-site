@@ -1,0 +1,379 @@
+---
+import { getImage } from 'astro:assets';
+import desktopPoster from '../assets/hero/hero-desktop-poster.jpg';
+import mobilePoster from '../assets/hero/hero-mobile-poster.jpg';
+import { site } from '../content/site';
+
+// Art-directed poster: shown first (LCP), the video fades in over it later.
+const widthsD = [960, 1440, 1920];
+const widthsM = [420, 608];
+const [dAvif, dWebp, mAvif, mWebp, fallback] = await Promise.all([
+  getImage({ src: desktopPoster, widths: widthsD, format: 'avif' }),
+  getImage({ src: desktopPoster, widths: widthsD, format: 'webp' }),
+  getImage({ src: mobilePoster, widths: widthsM, format: 'avif' }),
+  getImage({ src: mobilePoster, widths: widthsM, format: 'webp' }),
+  getImage({ src: desktopPoster, width: 1440, format: 'jpg' }),
+]);
+const portrait = '(max-aspect-ratio: 4/5)';
+const h = site.hero;
+// First sentence on its own line on desktop (no orphaned "A").
+const [lineHead, ...lineRest] = h.line.split(/(?<=\.)\s+/);
+---
+
+<section class="hero" id="top" aria-label="Whisky Smoker">
+  <div class="hero__media" aria-hidden="true">
+    <picture>
+      <source media={portrait} type="image/avif" srcset={mAvif.srcSet.attribute} sizes="100vw" />
+      <source media={portrait} type="image/webp" srcset={mWebp.srcSet.attribute} sizes="100vw" />
+      <source type="image/avif" srcset={dAvif.srcSet.attribute} sizes="100vw" />
+      <source type="image/webp" srcset={dWebp.srcSet.attribute} sizes="100vw" />
+      <img
+        class="hero__poster"
+        src={fallback.src}
+        alt=""
+        width="1920"
+        height="1080"
+        fetchpriority="high"
+        loading="eager"
+        decoding="async"
+      />
+    </picture>
+    <video
+      class="hero__video"
+      muted
+      loop
+      playsinline
+      preload="none"
+      disablepictureinpicture
+      data-portrait={portrait}
+      data-desktop-webm="/video/hero-desktop.webm"
+      data-desktop-mp4="/video/hero-desktop.mp4"
+      data-mobile-webm="/video/hero-mobile.webm"
+      data-mobile-mp4="/video/hero-mobile.mp4"
+    ></video>
+  </div>
+  <div class="hero__shade" aria-hidden="true"></div>
+
+  <div class="hero__inner wrap">
+    <div class="hero__exit" data-hero-exit>
+      <h1 class="hero__logo">
+        <picture>
+          <source media={portrait} srcset="/brand/whisky-smoker-logo.svg" width="620" height="384" />
+          <img src="/brand/whisky-smoker-wordmark.svg" alt="Whisky Smoker · Premium Edition" width="620" height="73" />
+        </picture>
+      </h1>
+      <div class="hero__copy">
+        <p class="hero__line">{lineHead}<br class="hero__br" /> {lineRest.join(' ')}</p>
+        <a class="btn" href="#request">{h.cta}</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="hero__scroll" href="#manifesto" aria-label="Scroll">
+    <span></span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    height: 100vh;
+    height: 100svh;
+    min-height: 560px;
+    overflow: hidden;
+    background: var(--bg-sink);
+    isolation: isolate;
+  }
+
+  .hero__media,
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero__media {
+    z-index: -2;
+    /* Intro: the smoke fades up out of black first, the copy follows. */
+    animation: smokeIn 2600ms var(--ease) 100ms both;
+  }
+
+  .hero__poster,
+  .hero__video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 15% 50%;
+  }
+
+  .hero__video {
+    opacity: 0;
+    transition: opacity 1600ms var(--ease);
+  }
+
+  .hero__video.is-playing {
+    opacity: 1;
+  }
+
+  /* Darken the left (suit side) and the bottom so the copy reads; leave the dome clear. */
+  .hero__shade {
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgb(10 9 8 / 0.82) 0%, rgb(10 9 8 / 0.55) 30%, rgb(10 9 8 / 0) 55%),
+      linear-gradient(180deg, rgb(10 9 8 / 0.45) 0%, rgb(10 9 8 / 0) 22%, rgb(14 12 10 / 0) 62%, rgb(14 12 10 / 0.6) 86%, var(--bg) 100%);
+  }
+
+  .hero__inner {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-inline-start: clamp(var(--gutter), 8.4vw, 160px);
+  }
+
+  .hero__exit {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+
+  .hero__logo {
+    margin: 0;
+    width: clamp(300px, 35vw, 540px);
+  }
+
+  .hero__logo img {
+    width: 100%;
+    height: auto;
+  }
+
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 44px;
+    max-width: 380px;
+  }
+
+  .hero__line {
+    margin: 0;
+    max-width: 360px;
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(22px, 1.95vw, 28px);
+    line-height: 1.3;
+    color: var(--ink);
+  }
+
+  .hero__logo,
+  .hero__line,
+  .hero__copy .btn {
+    animation: copyIn 1400ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero__logo {
+    animation-delay: 1500ms;
+  }
+
+  .hero__line {
+    animation-delay: 1650ms;
+  }
+
+  .hero__copy .btn {
+    animation-delay: 1800ms;
+  }
+
+  .hero__scroll {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    width: 1px;
+    height: 56px;
+    transform: translateX(-50%);
+    overflow: hidden;
+    background: rgb(235 229 218 / 0.12);
+  }
+
+  .hero__scroll span {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(180deg, rgb(184 155 98 / 0) 0%, var(--gold) 100%);
+    animation: breathe 3600ms ease-in-out infinite;
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      opacity: 0.25;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes heroIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes smokeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes copyIn {
+    from {
+      opacity: 0;
+      transform: translateX(-40px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Portrait / phones: logo up top over a soft shade, copy on the dark board front. */
+  @media (max-aspect-ratio: 4/5) {
+    /* The film sits in the upper part; the copy gets its own dark band below the board. */
+    .hero {
+      --copy-band: clamp(210px, 28svh, 260px);
+    }
+
+    .hero__media,
+    .hero__shade {
+      bottom: var(--copy-band);
+    }
+
+    .hero__poster,
+    .hero__video {
+      object-position: 50% 30%;
+    }
+
+    .hero__shade {
+      background:
+        linear-gradient(0deg, var(--bg) 0%, rgb(14 12 10 / 0.6) 14%, rgb(14 12 10 / 0) 34%),
+        linear-gradient(180deg, rgb(10 9 8 / 0.75) 0%, rgb(10 9 8 / 0) 24%);
+    }
+
+    .hero__inner {
+      padding-inline: var(--gutter);
+      padding-top: max(28px, env(safe-area-inset-top));
+      padding-bottom: max(40px, env(safe-area-inset-bottom));
+      text-align: center;
+    }
+
+    .hero__exit {
+      height: 100%;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hero__logo,
+    .hero__line,
+    .hero__copy .btn {
+      animation-name: heroIn;
+      animation-duration: 2200ms;
+    }
+
+    .hero__logo {
+      animation-delay: 1000ms;
+    }
+
+    .hero__line,
+    .hero__copy .btn {
+      animation-delay: 1400ms;
+    }
+
+    .hero__scroll {
+      display: none;
+    }
+
+    .hero__logo {
+      width: min(46vw, 200px);
+    }
+
+    .hero__copy {
+      align-items: center;
+      gap: 28px;
+      max-width: 320px;
+    }
+
+    .hero__br {
+      display: none;
+    }
+
+    .hero__line {
+      font-size: 21px;
+      font-weight: 300;
+      max-width: none;
+      text-wrap: balance;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__media,
+    .hero__logo,
+    .hero__line,
+    .hero__copy .btn {
+      animation: none;
+    }
+
+    .hero__scroll span {
+      animation: none;
+      opacity: 0.6;
+    }
+
+    .hero__video {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const video = document.querySelector<HTMLVideoElement>('.hero__video');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // @ts-ignore - Network Information API is not in all TS libs
+  const saveData = navigator.connection?.saveData === true;
+
+  function start() {
+    if (!video || reduce.matches || saveData) return;
+    const portrait = window.matchMedia(video.dataset.portrait!).matches;
+    const key = portrait ? 'mobile' : 'desktop';
+    const webm = video.dataset[`${key}Webm` as const];
+    const mp4 = video.dataset[`${key}Mp4` as const];
+    const src = webm && video.canPlayType('video/webm; codecs="vp9"') ? webm : mp4;
+    if (!src) return;
+    video.src = src;
+    video.preload = 'auto';
+    video.addEventListener('playing', () => video.classList.add('is-playing'), { once: true });
+    video.play().catch(() => {
+      /* autoplay blocked: poster stays */
+    });
+
+    // Pause while the hero is off screen.
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) video.play().catch(() => {});
+      else video.pause();
+    }).observe(video);
+  }
+
+  const idle = (cb: () => void) =>
+    'requestIdleCallback' in window ? requestIdleCallback(cb, { timeout: 2000 }) : setTimeout(cb, 300);
+
+  if (document.readyState === 'complete') idle(start);
+  // (idle start keeps the poster as the LCP element)
+  else window.addEventListener('load', () => idle(start), { once: true });
+</script>

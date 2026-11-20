@@ -1,0 +1,182 @@
+---
+// Privacy notice (KVKK). Text from the client's content document ("Whisky Smoker Machine.docx").
+import Base from '../layouts/Base.astro';
+import { site } from '../content/site';
+const l = site.legal;
+---
+
+<Base title="Privacy notice · Whisky Smoker" description="How Whisky Smoker processes your personal data (KVKK).">
+  <main class="legal">
+    <div class="legal__wrap">
+      <a class="legal__back label" href="/">← Whisky Smoker</a>
+      <p class="label">Personal data protection (KVKK)</p>
+      <h1 class="title">Privacy notice</h1>
+
+      <dl class="legal__meta">
+        <div><dt>Data controller</dt><dd>{l.company}</dd></div>
+        <div><dt>Address</dt><dd>{l.address}</dd></div>
+      </dl>
+
+      <p>
+        At {l.company}, we value your privacy and are committed to protecting your personal data in accordance with
+        applicable data protection laws, including Turkish Personal Data Protection Law No. 6698 (KVKK).
+      </p>
+
+      <h2>1. Personal data we collect</h2>
+      <p>When you place an order through our website, we may collect the following personal information:</p>
+      <ul>
+        <li>Full name</li>
+        <li>Phone number</li>
+        <li>Email address</li>
+        <li>Shipping and delivery address</li>
+        <li>Order and purchase details</li>
+      </ul>
+
+      <h2>2. Purpose of processing personal data</h2>
+      <p>
+        Your personal data is processed solely for the purposes of receiving and managing your orders, communicating with
+        you regarding your purchases, processing payments, and arranging the delivery of your products.
+      </p>
+      <p>We do not use your personal data for advertising or marketing purposes.</p>
+
+      <h2>3. Sharing of personal data</h2>
+      <p>
+        Your personal data may be shared, to the extent necessary, with shipping and delivery companies, payment service
+        providers, and other service providers involved in processing and fulfilling your order.
+      </p>
+      <p>We do not sell or share your personal data with third parties for independent commercial or marketing purposes.</p>
+      <p>Personal data may also be disclosed to authorized public authorities where required by applicable law.</p>
+
+      <h2>4. Data retention</h2>
+      <p>
+        Your personal data is retained only for as long as necessary to fulfill the purposes for which it was collected,
+        subject to applicable legal record-keeping and retention obligations.
+      </p>
+      <p>
+        Once the relevant purposes have been fulfilled and no legal retention obligation remains, your personal data will be
+        deleted, destroyed, or anonymized in accordance with applicable legislation.
+      </p>
+
+      <h2>5. Method and legal basis for collecting personal data</h2>
+      <p>Your personal data is collected electronically when you place an order or interact with our website.</p>
+      <p>
+        Your data is processed on the legal grounds set out in Article 5 of Turkish Personal Data Protection Law No. 6698,
+        including the establishment and performance of a contract, compliance with legal obligations, and other applicable
+        legal grounds.
+      </p>
+
+      <h2>6. Your rights under KVKK</h2>
+      <p>Under Article 11 of Turkish Personal Data Protection Law No. 6698, you have the right to:</p>
+      <ul>
+        <li>Learn whether your personal data is being processed.</li>
+        <li>Request information regarding the processing of your personal data.</li>
+        <li>Learn the purpose of processing and whether your data is being used in accordance with that purpose.</li>
+        <li>Request correction of incomplete or inaccurate personal data.</li>
+        <li>Request deletion or destruction of your personal data where legally applicable.</li>
+        <li>Request compensation for damages arising from unlawful processing of your personal data.</li>
+      </ul>
+      <p>You may exercise your rights by contacting us using the company details provided below.</p>
+
+      <address>
+        <strong>{l.company}</strong><br />
+        {l.address}
+      </address>
+      <p class="legal__law">Personal Data Protection Law: Turkish Law No. 6698 (KVKK)</p>
+    </div>
+  </main>
+</Base>
+
+<style>
+  .legal {
+    padding: clamp(64px, 10vw, 140px) var(--gutter) clamp(80px, 10vw, 160px);
+  }
+
+  .legal__wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    display: grid;
+    gap: 18px;
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+
+  .legal__back {
+    justify-self: start;
+    margin-bottom: 40px;
+    transition: color 500ms var(--ease);
+  }
+
+  .legal__back:hover {
+    color: var(--ink);
+  }
+
+  .legal .title {
+    margin: 0 0 24px;
+    color: var(--ink);
+  }
+
+  .legal h2 {
+    margin: 36px 0 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(24px, 2.2vw, 30px);
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .legal p,
+  .legal ul {
+    margin: 0;
+  }
+
+  .legal ul {
+    padding-left: 1.2em;
+    display: grid;
+    gap: 6px;
+  }
+
+  .legal__meta {
+    display: grid;
+    gap: 14px;
+    margin: 0 0 16px;
+    padding: 24px 0;
+    border-block: 1px solid var(--line);
+  }
+
+  .legal__meta div {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 16px;
+  }
+
+  .legal__meta dt {
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    padding-top: 4px;
+  }
+
+  .legal__meta dd {
+    margin: 0;
+    color: var(--ink);
+  }
+
+  .legal address {
+    margin-top: 24px;
+    font-style: normal;
+    color: var(--ink);
+  }
+
+  .legal__law {
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  @media (max-width: 560px) {
+    .legal__meta div {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

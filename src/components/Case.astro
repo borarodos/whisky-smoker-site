@@ -1,0 +1,167 @@
+---
+import Photo from './Photo.astro';
+import { site } from '../content/site';
+const c = site.case;
+const p = site.personal;
+---
+
+<section class="case section" id="case">
+  <div class="wrap">
+    <div class="case__media media" data-reveal>
+      <Photo name="case-open" alt="The open carry case with the smoker, dome and wood chips" sizes="(max-width: 1440px) 100vw, 1360px" />
+    </div>
+
+    <div class="case__grid">
+      <div class="case__head">
+        <p class="label" data-reveal>{c.label}</p>
+        <h2 class="title" data-reveal="2">{c.title}</h2>
+      </div>
+      <div class="case__body" data-reveal="2">
+        <ol class="case__list" role="list">
+          {
+            c.items.map((item, i) => (
+              <li>
+                <span class="label label--dim">{String(i + 1).padStart(2, '0')}</span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="case__note">{c.note}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="personal section" id="personal">
+  <div class="wrap">
+    <div class="personal__head">
+      <p class="label" data-reveal>{p.label}</p>
+      <h2 class="title" data-reveal="2">{p.title}</h2>
+      <p class="lede" data-reveal="3">{p.text}</p>
+      <p class="personal__more" data-reveal="3">{p.more}</p>
+    </div>
+    <div class="personal__pair">
+      <figure data-reveal>
+        <div class="media personal__img personal__img--a">
+          <Photo name="case-lid" alt="The logo laser-engraved on the case lid" sizes="(max-width: 760px) 100vw, 58vw" />
+        </div>
+        <figcaption class="label label--dim">{p.captions[0]}</figcaption>
+      </figure>
+      <figure data-reveal="2">
+        <div class="media personal__img personal__img--b">
+          <Photo name="plate" alt="The signed wooden plate inside the case" sizes="(max-width: 760px) 100vw, 38vw" />
+        </div>
+        <figcaption class="label label--dim">{p.captions[1]}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .case {
+    padding-top: clamp(48px, 8vw, 120px);
+  }
+
+  .case__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .case__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 8vw, 128px);
+    margin-top: clamp(56px, 7vw, 96px);
+  }
+
+  .case__head {
+    display: grid;
+    gap: 24px;
+    align-content: start;
+  }
+
+  .case__body {
+    display: grid;
+    gap: 36px;
+  }
+
+  .case__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .case__list li {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    align-items: baseline;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--serif);
+    font-size: clamp(22px, 1.8vw, 26px);
+    line-height: 1.2;
+  }
+
+  .case__note {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 15px;
+    max-width: 46ch;
+  }
+
+  .personal {
+    padding-top: 0;
+  }
+
+  .personal__head {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+    max-width: 560px;
+    margin-bottom: clamp(56px, 7vw, 96px);
+  }
+
+  .personal__more {
+    margin: 0;
+    color: var(--ink-3);
+    font-size: 15px;
+    max-width: 48ch;
+  }
+
+  .personal__pair {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: clamp(20px, 2.4vw, 40px);
+    align-items: end;
+  }
+
+  .personal__pair figure {
+    margin: 0;
+    display: grid;
+    gap: 16px;
+  }
+
+  .personal__img--a {
+    aspect-ratio: 4 / 3;
+  }
+
+  .personal__img--b {
+    aspect-ratio: 3 / 4;
+  }
+
+  @media (max-width: 760px) {
+    .case__media {
+      aspect-ratio: 4 / 3;
+    }
+
+    .case__grid,
+    .personal__pair {
+      grid-template-columns: 1fr;
+    }
+
+    .personal__img--b {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

@@ -1,0 +1,37 @@
+---
+/**
+ * Responsive AVIF/WebP photo from src/assets/photos/<name>.jpg
+ * Placeholder frames for now; drop graded exports in with the same file names to replace them.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.{jpg,jpeg,png}', { eager: true });
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes?: string;
+  class?: string;
+  position?: string;
+  eager?: boolean;
+}
+
+const { name, alt, sizes = '100vw', class: cls, position, eager = false } = Astro.props;
+const entry = Object.entries(photos).find(([p]) => p.split('/').pop()!.replace(/\.\w+$/, '') === name);
+if (!entry) throw new Error(`Photo not found: ${name}`);
+const src = entry[1].default;
+const widths = [480, 768, 1080, 1440, 1920, 2400].filter((w) => w <= src.width);
+---
+
+<Picture
+  src={src}
+  alt={alt}
+  formats={['avif', 'webp']}
+  widths={widths}
+  sizes={sizes}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+  class={cls}
+  style={position ? `object-position:${position}` : undefined}
+/>

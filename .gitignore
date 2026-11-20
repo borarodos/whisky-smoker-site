@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+._*
+.DS_Store
+assets-src/
+_onizleme/
+.wrangler/
+_claude_onizleme/
+_claude_review/
+_site_assets/
+*.docx
