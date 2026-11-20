@@ -114,6 +114,16 @@ const ready = Boolean(f.src);
     background: #000;
     object-fit: contain;
   }
+
+  /* Once playing, the frame takes the film's own 16:9 shape wherever the screen is narrower
+     than that (phones, tablets in portrait), so there are no black bands above and below. */
+  @media (max-aspect-ratio: 16 / 9) {
+    .film__frame.is-playing {
+      height: auto;
+      min-height: 0;
+      aspect-ratio: 16 / 9;
+    }
+  }
 </style>
 
 <script>
@@ -122,6 +132,7 @@ const ready = Boolean(f.src);
     const video = frame.querySelector<HTMLVideoElement>('.film__video');
     if (!btn || !video) return;
     btn.addEventListener('click', () => {
+      frame.classList.add('is-playing');
       video.hidden = false;
       video.muted = false;
       video.play().catch(() => {});

@@ -109,8 +109,12 @@ const aromas = site.aromas.list;
         </label>
 
         <label class="field">
-          <span class="field__label">{f.fields.notes}</span>
-          <textarea name="notes" rows="3"></textarea>
+          <span class="field__label">
+            {f.fields.notes}
+            <span class="field__optional">{f.fields.notesOptional}</span>
+          </span>
+          <textarea name="notes" rows="5" maxlength="2000"></textarea>
+          <span class="field__hint">{f.fields.notesHint}</span>
         </label>
 
         <label class="check">
@@ -282,6 +286,20 @@ const aromas = site.aromas.list;
     display: flex;
     justify-content: space-between;
     width: 100%;
+  }
+
+  /* The notes box gets a light frame so it reads as a place to write. */
+  .form .field textarea {
+    border: 1px solid rgb(235 229 218 / 0.14);
+    padding: 14px 16px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .field__optional {
+    letter-spacing: 0.2em;
+    color: var(--ink-3);
+    opacity: 0.7;
   }
 
   .field__hint {
