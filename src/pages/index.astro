@@ -15,6 +15,86 @@ import Footer from '../components/Footer.astro';
 ---
 
 <Base>
+  <Fragment slot="head">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": "https://whiskysmokermachine.com/#product",
+        "name": "Whisky Smoker Machine",
+        "url": "https://whiskysmokermachine.com/",
+        "description": "A handcrafted premium beverage smoking machine designed to elevate whisky and cocktail experiences through aromatic wood smoke. Crafted from aged solid walnut, each machine is made to order and offers personalized engraving options. Its aromatic wood chips collection allows users to explore different wood and aroma combinations, creating distinctive smoking experiences for whisky, cocktails and other beverages.",
+        "category": "Premium Beverage Smoking Machine",
+        "material": "Aged solid walnut",
+        "brand": {
+          "@type": "Brand",
+          "name": "Whisky Smoker Machine"
+        },
+        "manufacturer": {
+          "@id": "https://whiskysmokermachine.com/#organization"
+        },
+        "additionalProperty": [
+          {
+            "@type": "PropertyValue",
+            "name": "Intended use",
+            "value": "Whisky smoking, cocktail smoking and aromatic beverage presentation"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Craftsmanship",
+            "value": "Handcrafted from aged solid walnut"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Production",
+            "value": "Made to order"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Personalization",
+            "value": "Personalized engraving options"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Aromatic Wood Chips Collection",
+            "value": "A curated collection of natural wood chips prepared for beverage smoking. Each wood variety offers a distinctive aromatic character when gently smoldered, allowing the smoke to enhance the aroma and presentation of whisky and cocktails."
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Cherry Wood & Cinnamon",
+            "value": "Warm, rich and gently spiced aromatic smoke"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Cherry Wood & Orange",
+            "value": "Fruity wood smoke complemented by fresh citrus notes"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Apple Wood & Orange",
+            "value": "Delicate fruity smoke with a bright citrus character"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Oak Wood & Orange",
+            "value": "Deep woody character balanced with orange aroma"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Almond Wood – Mild Flavour",
+            "value": "A softer and delicate aromatic smoking experience"
+          },
+          {
+            "@type": "PropertyValue",
+            "name": "Included Wood Chips Selection",
+            "value": "Three wood chip selections included with the machine"
+          }
+        ]
+      })}
+    />
+  </Fragment>
+
   <Nav />
   <main>
     <div class="intro">
