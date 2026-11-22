@@ -23,6 +23,49 @@ const { title = site.meta.title, description = site.meta.description } = Astro.p
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <slot name="head" />
+
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://whiskysmokermachine.com/#organization",
+            "name": "BG Proje Danışmanlık Ltd. Şti.",
+            "legalName": "BG Proje Danışmanlık Ltd. Şti.",
+            "url": "https://whiskysmokermachine.com/",
+            "email": "contact@whiskysmokermachine.com",
+            "brand": {
+              "@type": "Brand",
+              "name": "Whisky Smoker Machine"
+            },
+            "logo": "https://whiskysmokermachine.com/brand/whisky-smoker-logo.svg",
+            "sameAs": [
+              "https://www.instagram.com/whiskysmokermachine/"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "Harbiye Caddesi No: 60",
+              "addressLocality": "Urla",
+              "addressRegion": "Izmir",
+              "addressCountry": "TR"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://whiskysmokermachine.com/#website",
+            "url": "https://whiskysmokermachine.com/",
+            "name": "Whisky Smoker Machine",
+            "publisher": {
+              "@id": "https://whiskysmokermachine.com/#organization"
+            },
+            "inLanguage": "en"
+          }
+        ]
+      })}
+    />
+
     <script is:inline>
       document.documentElement.classList.add('js');
       // A refresh always starts at the hero, not where the browser last was.
