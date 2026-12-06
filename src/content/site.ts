@@ -5,7 +5,7 @@
 
 export const site = {
   meta: {
-     title: 'Handmade Whisky Smoker Kit in Walnut · Whisky Smoker Machine',
+    title: 'Handmade Whisky Smoker Kit in Walnut · Whisky Smoker Machine',
     description:
       'Handmade walnut whisky smoker kit with glass dome, torch and wood chips. Personalised with your name, made to order and shipped worldwide.',
     url: 'https://whiskysmokermachine.com',
@@ -95,6 +95,11 @@ export const site = {
       'Personal plate',
     ],
     note: 'A black carry case with the logo laser-engraved on the lid, foam-lined inside. T-shaped metal handles lift the mechanism out of its walnut housing.',
+    gallery: [
+      { image: 'case-closed', alt: 'The closed black carry case with the Whisky Smoker logo on the lid' },
+      { image: 'case-board-detail', alt: 'The walnut smoker board with its T-shaped metal handles and the signed plate in the lid' },
+      { image: 'case-open-full', alt: 'The open carry case with the walnut smoker, glass dome, wood chip jars and signed plate' },
+    ],
   },
 
   personal: {
