@@ -5,9 +5,9 @@
 
 export const site = {
   meta: {
-    title: 'Whisky Smoker · Premium Edition',
+     title: 'Handmade Whisky Smoker Kit in Walnut · Whisky Smoker Machine',
     description:
-      'A handmade smoker in aged solid walnut. Smoke your whisky under glass, made to order and prepared in your name.',
+      'Handmade walnut whisky smoker kit with glass dome, torch and wood chips. Personalised with your name, made to order and shipped worldwide.',
     url: 'https://whiskysmokermachine.com',
   },
 
