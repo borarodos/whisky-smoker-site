@@ -30,6 +30,16 @@ const p = site.personal;
         <p class="case__note">{c.note}</p>
       </div>
     </div>
+
+    <ul class="case__gallery" role="list">
+      {
+        c.gallery.map((g, i) => (
+          <li class="case__shot media" data-reveal={String(i + 1)}>
+            <Photo name={g.image} alt={g.alt} sizes="(max-width: 760px) 100vw, 33vw" />
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
@@ -110,6 +120,30 @@ const p = site.personal;
     max-width: 46ch;
   }
 
+  .case__gallery {
+    list-style: none;
+    margin: clamp(56px, 7vw, 96px) 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 32px);
+  }
+
+  .case__shot {
+    aspect-ratio: 4 / 5;
+  }
+
+  .case__shot :global(img) {
+    transition: transform 900ms var(--ease);
+  }
+
+  /* Gentle zoom on hover (pointer devices only, never with reduced motion). */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .case__shot:hover :global(img) {
+      transform: scale(1.04);
+    }
+  }
+
   .personal {
     padding-top: 0;
   }
@@ -156,8 +190,13 @@ const p = site.personal;
     }
 
     .case__grid,
-    .personal__pair {
+    .personal__pair,
+    .case__gallery {
       grid-template-columns: 1fr;
+    }
+
+    .case__shot {
+      aspect-ratio: 3 / 4;
     }
 
     .personal__img--b {
