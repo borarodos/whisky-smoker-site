@@ -1,0 +1,77 @@
+---
+import { site } from '../content/site';
+const h = site.handbook;
+---
+
+<header class="hbnav">
+  <div class="hbnav__inner wrap">
+    <a href="/" class="hbnav__mark" aria-label="Whisky Smoker, back to the main page">
+      <img src="/brand/whisky-smoker-logo.svg" alt="" width="620" height="384" />
+    </a>
+    <nav class="hbnav__links" aria-label="Handbook sections">
+      {h.index.map((i) => <a href={`#${i.id}`}>{i.label}</a>)}
+    </nav>
+    <a href="/#request" class="hbnav__cta">{site.nav.cta}</a>
+  </div>
+</header>
+
+<style>
+  .hbnav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    padding-top: env(safe-area-inset-top);
+    background: linear-gradient(180deg, rgb(14 12 10 / 0.94), rgb(14 12 10 / 0.82));
+    backdrop-filter: blur(14px) saturate(1.1);
+    -webkit-backdrop-filter: blur(14px) saturate(1.1);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hbnav__inner {
+    height: 68px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .hbnav__mark img {
+    height: 40px;
+    width: auto;
+  }
+
+  .hbnav__links {
+    display: flex;
+    gap: clamp(20px, 3vw, 40px);
+  }
+
+  .hbnav__links a,
+  .hbnav__cta {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-2);
+    transition: color 500ms var(--ease);
+  }
+
+  .hbnav__links a:hover {
+    color: var(--ink);
+  }
+
+  .hbnav__cta {
+    color: var(--gold);
+    padding: 10px 0 10px 18px;
+    border-left: 1px solid var(--line-gold);
+  }
+
+  .hbnav__cta:hover {
+    color: var(--ink);
+  }
+
+  @media (max-width: 860px) {
+    .hbnav__links {
+      display: none;
+    }
+  }
+</style>

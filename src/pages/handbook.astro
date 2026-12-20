@@ -1,0 +1,1109 @@
+---
+// The owner's handbook: what the machine is, how to use and care for it, the wood chips, and what to pair them with.
+// All copy lives in src/content/site.ts (site.handbook).
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import HandbookNav from '../components/HandbookNav.astro';
+import Photo from '../components/Photo.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../content/site';
+import dimensions from '../assets/handbook/machine-dimensions.jpg';
+import knowYourMachine from '../assets/handbook/know-your-machine.jpg';
+
+const h = site.handbook;
+const m = h.machine;
+const r = h.ritual;
+const w = h.wood;
+const p = h.pairings;
+---
+
+<Base title={h.meta.title} description={h.meta.description}>
+  <HandbookNav />
+  <main class="hb" id="top">
+    <!-- Hero -->
+    <section class="hb-hero">
+      <div class="wrap hb-hero__inner">
+        <p class="label" data-reveal>{h.hero.label}</p>
+        <h1 class="display" data-reveal="2">{h.hero.title}</h1>
+        <p class="hb-hero__sub" data-reveal="2">{h.hero.sub}</p>
+        <p class="lede" data-reveal="3">{h.hero.line}</p>
+        <nav class="hb-index" aria-label="Handbook contents" data-reveal="3">
+          <ol role="list">
+            {
+              h.index.map((i) => (
+                <li>
+                  <a href={`#${i.id}`}>
+                    <span class="label">{i.n}</span>
+                    <span class="hb-index__name">{i.label}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- I · The machine -->
+    <section class="hb-sec" id="machine">
+      <div class="wrap">
+        <header class="hb-head">
+          <p class="label" data-reveal>{m.label}</p>
+          <h2 class="title" data-reveal="2">{m.title}</h2>
+        </header>
+
+        <div class="hb-dims">
+          <figure class="hb-plate" data-reveal>
+            <Picture
+              src={dimensions}
+              alt={m.alt}
+              formats={['avif', 'webp']}
+              widths={[480, 610]}
+              sizes="(max-width: 900px) 92vw, 610px"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <dl class="hb-specs" data-reveal="2">
+            {
+              m.specs.map((s) => (
+                <div>
+                  <dt class="label label--dim">{s.name}</dt>
+                  <dd>
+                    <span class="figure">{s.value}</span>
+                    <span class="hb-specs__sub">{s.sub}</span>
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div class="hb-parts">
+          <figure class="hb-plate hb-parts__plate" data-reveal>
+            <Picture
+              src={knowYourMachine}
+              alt={m.plateAlt}
+              formats={['avif', 'webp']}
+              widths={[480, 720]}
+              sizes="(max-width: 900px) 92vw, 460px"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+          <div class="hb-parts__body">
+            <h3 class="hb-sub" data-reveal>{m.partsTitle}</h3>
+            <ol class="hb-partlist" role="list">
+              {
+                m.parts.map((x) => (
+                  <li data-reveal>
+                    <span class="label">{x.n}</span>
+                    <div>
+                      <p class="hb-partlist__name">{x.name}</p>
+                      <p class="hb-partlist__text">{x.text}</p>
+                    </div>
+                  </li>
+                ))
+              }
+            </ol>
+          </div>
+        </div>
+
+        <div class="hb-case">
+          <div class="hb-case__media media" data-reveal>
+            <Photo
+              name="case-open"
+              alt="The open black carry case with the walnut smoker, glass dome, wood chip jars and signed plate"
+              sizes="(max-width: 1440px) 100vw, 1360px"
+            />
+          </div>
+          <div class="hb-case__grid">
+            <div data-reveal>
+              <h3 class="hb-sub">{m.setTitle}</h3>
+              <p class="hb-note">{m.setNote}</p>
+              <ol class="hb-list" role="list">
+                {
+                  m.set.map((item, i) => (
+                    <li>
+                      <span class="label label--dim">{String(i + 1).padStart(2, '0')}</span>
+                      <span>{item}</span>
+                    </li>
+                  ))
+                }
+              </ol>
+            </div>
+            <div data-reveal="2">
+              <h3 class="hb-sub">{m.insideTitle}</h3>
+              <ul class="hb-list" role="list">
+                {
+                  m.inside.map((item) => (
+                    <li>
+                      <span class="hb-dot" aria-hidden="true"></span>
+                      <span>{item}</span>
+                    </li>
+                  ))
+                }
+              </ul>
+              <p class="hb-note">{m.insideNote}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- II · The ritual -->
+    <section class="hb-sec hb-sec--raise" id="ritual">
+      <div class="wrap">
+        <header class="hb-head">
+          <p class="label" data-reveal>{r.label}</p>
+          <h2 class="title" data-reveal="2">{r.title}</h2>
+        </header>
+
+        <ol class="hb-steps" role="list">
+          {
+            r.steps.map((s, i) => (
+              <li class="hb-step" data-reveal={String((i % 3) + 1)}>
+                <div class="hb-step__photo media">
+                  <Photo name={s.image} alt={s.alt} sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 420px" />
+                </div>
+                <span class="hb-step__n figure">{s.n}</span>
+                <h3 class="hb-step__title">{s.title}</h3>
+                <p class="hb-step__text">{s.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="hb-care">
+          <header class="hb-care__head">
+            <h3 class="hb-sub" data-reveal>{r.care.title}</h3>
+            <p class="hb-note" data-reveal="2">{r.care.sub}</p>
+          </header>
+          <div class="hb-care__grid">
+            {
+              r.care.items.map((c, i) => (
+                <div class="hb-care__item" data-reveal={String((i % 2) + 1)}>
+                  <h4>{c.h}</h4>
+                  <p>{c.p}</p>
+                </div>
+              ))
+            }
+            <div class="hb-care__item hb-care__safety" data-reveal="2">
+              <h4>{r.care.safety.h}</h4>
+              <p>{r.care.safety.p}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- III · The wood chips -->
+    <section class="hb-sec" id="wood">
+      <div class="wrap">
+        <header class="hb-head hb-head--split">
+          <div class="hb-head__titles">
+            <p class="label" data-reveal>{w.label}</p>
+            <h2 class="title" data-reveal="2">{w.title}</h2>
+          </div>
+          <p class="lede" data-reveal="3">{w.text}</p>
+        </header>
+
+        <ol class="hb-woods" role="list">
+          {
+            w.items.map((x, i) => (
+              <li class="hb-wood" data-reveal={String((i % 3) + 1)}>
+                <div class="hb-wood__photo media">
+                  <Photo
+                    name={x.image}
+                    alt={`Jar of ${x.wood} ${x.note} wood chips`}
+                    sizes="(max-width: 640px) 92vw, (max-width: 1100px) 46vw, 420px"
+                  />
+                </div>
+                <span class="label">{x.n}</span>
+                <span class="hb-wood__name">{x.wood}</span>
+                <span class="hb-wood__note">{x.note}</span>
+                <p class="hb-wood__text">{x.text}</p>
+                <p class="hb-wood__sig">
+                  <span class="label label--dim">{w.signatureLabel}</span>
+                  <span>{x.signature}</span>
+                </p>
+              </li>
+            ))
+          }
+        </ol>
+
+        <div class="hb-source">
+          <h3 class="hb-sub" data-reveal>{w.source.title}</h3>
+          <div class="hb-source__body" data-reveal="2">
+            <p>{w.source.text}</p>
+            <p class="hb-fine">{w.source.note}</p>
+          </div>
+        </div>
+
+        <aside class="hb-refill" aria-labelledby="refill-title" data-reveal>
+          <div class="hb-refill__main">
+            <p class="label">{w.refill.label}</p>
+            <h3 class="title hb-refill__title" id="refill-title">{w.refill.title}</h3>
+            <p class="hb-refill__text">{w.refill.text}</p>
+            <p class="hb-refill__text">{w.refill.warranty}</p>
+          </div>
+          <div class="hb-refill__action">
+            <a class="btn" href={w.refill.href}>{w.refill.cta}</a>
+            {w.refill.todo && <p class="todo">{w.refill.todo}</p>}
+            <p class="hb-refill__contact">
+              <span class="label label--dim">{w.refill.contactLabel}</span>
+              <a href={site.footer.email.href}>{site.footer.email.text}</a>
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- IV · Pairings -->
+    <section class="hb-sec hb-sec--raise" id="pairings">
+      <div class="wrap">
+        <header class="hb-head hb-head--split">
+          <div class="hb-head__titles">
+            <p class="label" data-reveal>{p.label}</p>
+            <h2 class="title" data-reveal="2">{p.title}</h2>
+          </div>
+          <p class="lede" data-reveal="3">{p.text}</p>
+        </header>
+
+        <div class="hb-tables">
+          <table class="hb-table" data-reveal>
+            <caption class="hb-sub">{p.whiskyTitle}</caption>
+            <thead class="sr-only">
+              <tr><th scope="col">Whisky</th><th scope="col">Wood chips</th></tr>
+            </thead>
+            <tbody>
+              {p.whisky.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}
+            </tbody>
+          </table>
+          <table class="hb-table" data-reveal="2">
+            <caption class="hb-sub">{p.cocktailTitle}</caption>
+            <thead class="sr-only">
+              <tr><th scope="col">Cocktail</th><th scope="col">Wood chips</th></tr>
+            </thead>
+            <tbody>
+              {p.cocktail.map(([a, b]) => <tr><th scope="row">{a}</th><td>{b}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="hb-bywood">
+          <h3 class="hb-sub" data-reveal>{p.byWoodTitle}</h3>
+          <ul role="list">
+            {
+              w.items.map((x) => (
+                <li class="hb-bywood__row" data-reveal>
+                  <div class="hb-bywood__wood">
+                    <span class="hb-wood__name">{x.wood}</span>
+                    <span class="hb-wood__note">{x.note}</span>
+                  </div>
+                  <div>
+                    <span class="label label--dim">{p.drinksLabel}</span>
+                    <p>{x.drinks}</p>
+                  </div>
+                  <div>
+                    <span class="label label--dim">{p.cocktailsLabel}</span>
+                    <p>{x.cocktails}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="hb-recipes">
+          <header class="hb-recipes__head">
+            <h3 class="hb-sub" data-reveal>{p.recipesTitle}</h3>
+            <p class="hb-note" data-reveal="2">{p.recipesSub}</p>
+          </header>
+          <div class="hb-recipes__grid">
+            {
+              p.recipes.map((x, i) => (
+                <article class="hb-recipe" data-reveal={String(i + 1)}>
+                  <h4>{x.name}</h4>
+                  <p class="hb-recipe__ing">{x.ingredients}</p>
+                  <p class="hb-recipe__method">{x.method}</p>
+                </article>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="hb-collections">
+          <header class="hb-recipes__head">
+            <h3 class="hb-sub" data-reveal>{p.collectionsTitle}</h3>
+            <p class="hb-note" data-reveal="2">{p.collectionsSub}</p>
+          </header>
+          <ul class="hb-collections__grid" role="list">
+            {
+              p.collections.map((x, i) => (
+                <li class="hb-collection" data-reveal={String((i % 2) + 1)}>
+                  <h4>{x.name}</h4>
+                  <p class="hb-collection__jars">{x.jars}</p>
+                  <p class="hb-collection__text">{x.text}</p>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+
+        <div class="hb-cta" data-reveal>
+          <p>{p.cta.text}</p>
+          <a class="btn btn--solid" href={p.cta.href}>{p.cta.label}</a>
+        </div>
+      </div>
+    </section>
+
+    <p class="hb-credit label label--dim">{h.credit}</p>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .hb {
+    padding-top: 68px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hb-hero {
+    padding-block: clamp(72px, 12vw, 168px) clamp(56px, 8vw, 112px);
+  }
+
+  .hb-hero__inner {
+    display: grid;
+    gap: 22px;
+    justify-items: start;
+  }
+
+  .hb-hero__sub {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(24px, 2.6vw, 36px);
+    line-height: 1.2;
+    color: var(--ink-2);
+  }
+
+  .hb-index {
+    width: 100%;
+    margin-top: clamp(40px, 6vw, 80px);
+    border-top: 1px solid var(--line);
+  }
+
+  .hb-index ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .hb-index a {
+    display: grid;
+    gap: 8px;
+    padding: 24px 20px 24px 0;
+    transition: color 500ms var(--ease);
+  }
+
+  .hb-index__name {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2vw, 26px);
+    line-height: 1.15;
+  }
+
+  .hb-index a:hover .hb-index__name {
+    color: var(--gold);
+  }
+
+  /* ---------- Sections ---------- */
+  .hb-sec {
+    padding-block: clamp(80px, 12vw, 168px);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 68px;
+  }
+
+  .hb-sec--raise {
+    background: var(--bg-raise);
+  }
+
+  .hb-head {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+    margin-bottom: clamp(48px, 6vw, 88px);
+  }
+
+  .hb-head--split {
+    grid-template-columns: 1fr minmax(0, 380px);
+    align-items: end;
+    gap: 24px clamp(40px, 8vw, 128px);
+  }
+
+  .hb-head__titles {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+
+  .hb-head--split .lede {
+    justify-self: start;
+  }
+
+  .hb-sub {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(26px, 2.6vw, 34px);
+    line-height: 1.1;
+  }
+
+  .hb-note {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: 20px;
+    color: var(--ink-2);
+  }
+
+  .hb-fine {
+    font-size: 13px;
+    color: var(--ink-3);
+  }
+
+  /* ---------- Cream plates (the handbook illustrations) ---------- */
+  .hb-plate {
+    margin: 0;
+    border: 1px solid var(--line-gold);
+    background: #efe4d0;
+  }
+
+  .hb-plate :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* ---------- I · Machine ---------- */
+  .hb-dims {
+    display: grid;
+    grid-template-columns: minmax(0, 610px) 1fr;
+    gap: clamp(40px, 7vw, 112px);
+    align-items: center;
+  }
+
+  .hb-specs {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .hb-specs > div {
+    display: grid;
+    gap: 12px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hb-specs dt {
+    margin: 0;
+  }
+
+  .hb-specs dd {
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+
+  .hb-specs .figure {
+    font-size: clamp(34px, 3.6vw, 52px);
+  }
+
+  .hb-specs__sub {
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+
+  .hb-parts {
+    display: grid;
+    grid-template-columns: minmax(0, 460px) 1fr;
+    gap: clamp(40px, 7vw, 112px);
+    align-items: start;
+    margin-top: clamp(72px, 9vw, 128px);
+  }
+
+  .hb-parts__plate {
+    position: sticky;
+    top: 100px;
+  }
+
+  .hb-parts__body {
+    display: grid;
+    gap: 8px;
+  }
+
+  .hb-partlist {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .hb-partlist li {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 12px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hb-partlist .label {
+    padding-top: 6px;
+  }
+
+  .hb-partlist__name {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 24px;
+    line-height: 1.15;
+  }
+
+  .hb-partlist__text {
+    margin: 6px 0 0;
+    color: var(--ink-2);
+    font-size: 15px;
+    max-width: 52ch;
+  }
+
+  .hb-case {
+    margin-top: clamp(72px, 9vw, 128px);
+    display: grid;
+    gap: clamp(40px, 5vw, 72px);
+  }
+
+  .hb-case__media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .hb-case__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 7vw, 112px);
+  }
+
+  .hb-case__grid > div {
+    display: grid;
+    gap: 16px;
+    align-content: start;
+  }
+
+  .hb-list {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .hb-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.25;
+  }
+
+  .hb-dot {
+    flex: 0 0 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+    transform: translateY(-4px);
+  }
+
+  /* ---------- II · Ritual ---------- */
+  .hb-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(48px, 5vw, 72px) clamp(16px, 2vw, 32px);
+  }
+
+  .hb-step {
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+
+  .hb-step__photo {
+    aspect-ratio: 4 / 5;
+    margin-bottom: 18px;
+  }
+
+  .hb-step__n {
+    font-size: 44px;
+    color: var(--gold);
+  }
+
+  .hb-step__title {
+    margin: 4px 0 0;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(30px, 2.8vw, 40px);
+    line-height: 1.05;
+  }
+
+  .hb-step__text {
+    margin: 0;
+    color: var(--ink-2);
+    max-width: 34ch;
+  }
+
+  .hb-care {
+    margin-top: clamp(80px, 10vw, 144px);
+    padding-top: clamp(40px, 5vw, 64px);
+    border-top: 1px solid var(--line);
+    display: grid;
+    gap: clamp(32px, 4vw, 56px);
+  }
+
+  .hb-care__head {
+    display: grid;
+    gap: 10px;
+  }
+
+  .hb-care__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(40px, 7vw, 112px);
+  }
+
+  .hb-care__item {
+    padding: 26px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .hb-care__item h4,
+  .hb-recipe h4,
+  .hb-collection h4 {
+    margin: 0 0 10px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.15;
+  }
+
+  .hb-care__item p {
+    margin: 0;
+    color: var(--ink-2);
+    max-width: 56ch;
+  }
+
+  .hb-care__safety {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    padding: clamp(24px, 3vw, 40px);
+    border: 1px solid var(--line-gold);
+    background: rgb(184 155 98 / 0.05);
+  }
+
+  .hb-care__safety h4 {
+    color: var(--gold);
+  }
+
+  .hb-care__safety p {
+    color: var(--ink);
+    max-width: 72ch;
+  }
+
+  /* ---------- III · Wood chips ---------- */
+  .hb-woods {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(48px, 5vw, 72px) clamp(16px, 2vw, 32px);
+  }
+
+  .hb-wood {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+
+  .hb-wood__photo {
+    aspect-ratio: 3 / 4;
+    margin-bottom: 18px;
+  }
+
+  .hb-wood__name {
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(28px, 2.6vw, 36px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .hb-wood__note {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(22px, 2vw, 28px);
+    line-height: 1.2;
+    color: var(--gold);
+  }
+
+  .hb-wood__text {
+    margin: 8px 0 0;
+    color: var(--ink-2);
+    max-width: 36ch;
+  }
+
+  .hb-wood__sig {
+    margin: 10px 0 0;
+    display: grid;
+    gap: 4px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+  }
+
+  .hb-source {
+    margin-top: clamp(80px, 10vw, 144px);
+    padding-top: clamp(40px, 5vw, 64px);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: clamp(32px, 7vw, 112px);
+  }
+
+  .hb-source__body {
+    display: grid;
+    gap: 16px;
+    max-width: 58ch;
+    color: var(--ink-2);
+  }
+
+  .hb-source__body p {
+    margin: 0;
+  }
+
+  .hb-refill {
+    margin-top: clamp(56px, 7vw, 96px);
+    padding: clamp(28px, 4vw, 56px);
+    border: 1px solid var(--line-gold);
+    background: rgb(184 155 98 / 0.05);
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: clamp(32px, 6vw, 96px);
+    align-items: center;
+  }
+
+  .hb-refill__main {
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+  }
+
+  .hb-refill__title {
+    font-size: clamp(32px, 3.4vw, 48px);
+  }
+
+  .hb-refill__text {
+    margin: 0;
+    color: var(--ink-2);
+    max-width: 48ch;
+  }
+
+  .hb-refill__action {
+    display: grid;
+    gap: 20px;
+    justify-items: start;
+  }
+
+  .hb-refill__contact {
+    margin: 0;
+    display: grid;
+    gap: 6px;
+  }
+
+  .hb-refill__contact a {
+    font-size: 15px;
+    border-bottom: 1px solid var(--line-gold);
+    padding-bottom: 2px;
+    justify-self: start;
+    overflow-wrap: anywhere;
+  }
+
+  /* ---------- IV · Pairings ---------- */
+  .hb-tables {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(40px, 7vw, 112px);
+    align-items: start;
+  }
+
+  .hb-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .hb-table caption {
+    text-align: left;
+    padding-bottom: 20px;
+  }
+
+  .hb-table tr {
+    border-top: 1px solid var(--line);
+  }
+
+  .hb-table tbody tr:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hb-table th,
+  .hb-table td {
+    padding: 16px 12px 16px 0;
+    text-align: left;
+    vertical-align: baseline;
+    font-weight: 350;
+  }
+
+  .hb-table th[scope='row'] {
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.25;
+    width: 54%;
+  }
+
+  .hb-table td {
+    color: var(--gold);
+    font-size: 15px;
+    padding-right: 0;
+  }
+
+  .hb-bywood {
+    margin-top: clamp(80px, 10vw, 144px);
+    display: grid;
+    gap: 24px;
+  }
+
+  .hb-bywood ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .hb-bywood__row {
+    display: grid;
+    grid-template-columns: 0.8fr 1fr 1fr;
+    gap: 16px clamp(24px, 4vw, 64px);
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hb-bywood__wood {
+    display: grid;
+    gap: 4px;
+    align-content: start;
+  }
+
+  .hb-bywood__row p {
+    margin: 8px 0 0;
+    color: var(--ink-2);
+    font-size: 15px;
+  }
+
+  .hb-recipes,
+  .hb-collections {
+    margin-top: clamp(80px, 10vw, 144px);
+    display: grid;
+    gap: clamp(28px, 4vw, 48px);
+  }
+
+  .hb-recipes__head {
+    display: grid;
+    gap: 10px;
+  }
+
+  .hb-recipes__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 2vw, 32px);
+  }
+
+  .hb-recipe {
+    padding: clamp(24px, 2.6vw, 36px);
+    border: 1px solid var(--line);
+    background: var(--bg);
+    display: grid;
+    gap: 12px;
+    align-content: start;
+  }
+
+  .hb-recipe h4 {
+    margin: 0;
+  }
+
+  .hb-recipe__ing {
+    margin: 0;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    line-height: 1.7;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .hb-recipe__method {
+    margin: 0;
+    color: var(--ink-2);
+  }
+
+  .hb-collections__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 clamp(40px, 7vw, 112px);
+    border-top: 1px solid var(--line);
+  }
+
+  .hb-collection {
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .hb-collection h4 {
+    margin-bottom: 8px;
+  }
+
+  .hb-collection__jars {
+    margin: 0 0 8px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    line-height: 1.7;
+  }
+
+  .hb-collection__text {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 20px;
+    color: var(--ink-2);
+  }
+
+  .hb-cta {
+    margin-top: clamp(72px, 9vw, 128px);
+    padding-top: clamp(40px, 5vw, 64px);
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 48px;
+  }
+
+  .hb-cta p {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(26px, 3vw, 40px);
+    line-height: 1.15;
+  }
+
+  .hb-credit {
+    margin: 0;
+    padding: 40px var(--gutter);
+    text-align: center;
+    border-top: 1px solid var(--line);
+  }
+
+  /* ---------- Hover (fine pointers only) ---------- */
+  @media (hover: hover) {
+    .hb-step__photo :global(img),
+    .hb-wood__photo :global(img),
+    .hb-case__media :global(img) {
+      transition: transform 900ms var(--ease);
+    }
+
+    .hb-step:hover .hb-step__photo :global(img),
+    .hb-wood:hover .hb-wood__photo :global(img) {
+      transform: scale(1.03);
+    }
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (max-width: 1100px) {
+    .hb-steps,
+    .hb-woods {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hb-recipes__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hb-tables {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* ---------- Phone and small tablet ---------- */
+  @media (max-width: 900px) {
+    .hb-index ol {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hb-head--split,
+    .hb-dims,
+    .hb-parts,
+    .hb-case__grid,
+    .hb-source,
+    .hb-refill,
+    .hb-care__grid,
+    .hb-collections__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hb-parts__plate {
+      position: static;
+      max-width: 460px;
+    }
+
+    .hb-case__media {
+      aspect-ratio: 4 / 3;
+    }
+
+    .hb-bywood__row {
+      grid-template-columns: 1fr;
+    }
+
+    .hb-cta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .hb-steps,
+    .hb-woods {
+      grid-template-columns: 1fr;
+    }
+
+    .hb-partlist li {
+      grid-template-columns: 36px 1fr;
+    }
+  }
+</style>

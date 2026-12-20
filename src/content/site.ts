@@ -178,7 +178,7 @@ export const site = {
       'Worldwide by UPS Express, 3–5 business days in addition to production time. Shipping is calculated separately, based on destination country.',
     ],
     specs: [
-      { name: 'Smoker', value: '28 × 40 × 7 cm', sub: 'approx. 2 kg' },
+      { name: 'Smoker', value: '28 × 40 × 6 cm', sub: 'approx. 2 kg' },
       { name: 'Case', value: '63 × 33 × 13 cm', sub: '6–7 kg in total' },
     ],
     form: {
@@ -279,6 +279,255 @@ export const site = {
     ] as { q: string; a: string[]; todo?: string }[],
   },
 
+  // The owner’s handbook page (/handbook). Text from the client’s 12-page handbook.
+  // Timing guide (seconds) from the handbook is intentionally left out: the site gives no timings and the handbook calls them preliminary.
+  handbook: {
+    meta: {
+      title: 'The Owner’s Handbook · Whisky Smoker',
+      description:
+        'The Art of Smoke: know your Whisky Smoker, the six-step ritual, care and safety, the wood chips and which drinks they pair with.',
+    },
+    hero: {
+      label: 'Premium Edition',
+      title: 'The Art of Smoke',
+      sub: 'The owner’s handbook',
+      line: 'Handmade in aged walnut.',
+    },
+    index: [
+      { n: 'I', id: 'machine', label: 'The machine' },
+      { n: 'II', id: 'ritual', label: 'The ritual' },
+      { n: 'III', id: 'wood', label: 'The wood chips' },
+      { n: 'IV', id: 'pairings', label: 'Pairings' },
+    ],
+
+    machine: {
+      label: 'I · The machine',
+      title: 'Know your machine.',
+      alt: 'Pencil illustration of the walnut smoker with its glass dome, T-shaped handles and dimensions: 28 cm wide, 40 cm long, 6 cm high',
+      plateAlt:
+        'Annotated illustration of the Whisky Smoker: fan activation button, wood chip filter, smoke outlet, USB-C port, ash collector, glass dome, metal handles and solid walnut housing',
+      specs: [
+        { name: 'Smoker', value: '28 × 40 × 6 cm', sub: '11.0 × 15.7 × 2.4 in · approx. 2 kg' },
+        { name: 'Case', value: '63 × 33 × 13 cm', sub: '6–7 kg in total' },
+      ],
+      partsTitle: 'The parts',
+      parts: [
+        { n: '01', name: 'Fan activation button', text: 'Starts the internal fan to transfer the smoke into the dome.' },
+        {
+          n: '02',
+          name: 'Wood chip filter (burn filter)',
+          text: 'The removable perforated filter where the wood chips are placed and ignited with a torch.',
+        },
+        {
+          n: '03',
+          name: 'Smoke outlet',
+          text: 'Four small holes inside the glass dome, arranged as two side-by-side pairs near the right side, releasing smoke into the dome.',
+        },
+        { n: '04', name: 'USB-C charging port', text: 'For convenient recharging.' },
+        { n: '05', name: 'Ash collector', text: 'A dedicated unit used to collect the ash after smoking.' },
+        { n: '06', name: 'Glass dome', text: 'Captures and infuses the smoke into your drink.' },
+        { n: '07', name: 'Metal handles', text: 'T-shaped metal handles for a secure and balanced lift.' },
+        { n: '08', name: 'Solid walnut housing', text: 'Crafted from naturally aged solid walnut.' },
+      ],
+      insideTitle: 'Inside the machine',
+      inside: ['5015 fan', 'Copper smoke pipe', '3700 mAh rechargeable battery', 'USB-C charging port'],
+      insideNote: 'The T-shaped handles lift the mechanism from its walnut housing.',
+      setTitle: 'Your set',
+      setNote: 'Crafted by hand. Prepared for you.',
+      set: [
+        'Walnut smoker with mechanism',
+        'Glass dome',
+        'Torch',
+        'Three selected wood-chip jars',
+        'Personalised plate',
+        'Ash collector',
+        'Black protective case',
+      ],
+    },
+
+    ritual: {
+      label: 'II · The ritual',
+      title: 'Six steps. One smoking experience.',
+      steps: [
+        { n: '01', title: 'Pour', text: 'Prepare your drink and place the glass on the board.', image: 'ritual-pour', alt: 'Whisky being poured into the glass' },
+        {
+          n: '02',
+          title: 'Choose',
+          text: 'Cover the glass with the dome. Place a small amount of suitable wood chips in the burn filter.',
+          image: 'ritual-aroma',
+          alt: 'Wood chips being placed in the burn filter',
+        },
+        { n: '03', title: 'Ignite', text: 'Use a culinary torch to ignite the chips until they smoulder.', image: 'ritual-light', alt: 'The chips being lit with a torch' },
+        {
+          n: '04',
+          title: 'Transfer',
+          text: 'Activate the fan to move smoke through the copper pipe into the dome.',
+          image: 'ritual-smoke',
+          alt: 'Smoke moving into the glass dome',
+        },
+        {
+          n: '05',
+          title: 'Infuse',
+          text: 'Switch off the fan once the dome fills. Allow the aroma to develop.',
+          image: 'ritual-rest',
+          alt: 'The dome resting over the glass, filled with smoke',
+        },
+        { n: '06', title: 'Lift & serve', text: 'Lift the dome carefully and serve.', image: 'ritual-lift', alt: 'The dome being lifted from the glass' },
+      ],
+      care: {
+        title: 'Care & safety',
+        sub: 'Care for the craft.',
+        items: [
+          {
+            h: 'After every use',
+            p: 'Allow the filter and ash to cool fully. Remove the burn filter using the separate ash collector and empty the ash. Run the fan empty for 5 seconds to clear residual smoke from the copper pipe.',
+          },
+          { h: 'Every 20 sessions', p: 'Air out the glass dome.' },
+          { h: 'Every 50 sessions', p: 'The manufacturer recommends charging for 3 hours via USB-C.' },
+          { h: 'Wood chips', p: 'Use only suitable untreated natural wood chips. Never use painted, varnished, chemically treated or resinous wood.' },
+        ],
+        safety: {
+          h: 'Safe operation',
+          p: 'Adults aged 18 and over only. Use in a well-ventilated area, on a stable surface. Keep the flame and hot chamber away from flammable materials and keep the device away from liquids. Do not handle hot parts or leave a flame unattended.',
+        },
+      },
+    },
+
+    wood: {
+      label: 'III · The wood chips',
+      title: 'Every wood tells a different story.',
+      text: 'Discover the character of each wood.',
+      signatureLabel: 'Signature',
+      items: [
+        {
+          n: 'I',
+          wood: 'Cherry Wood',
+          note: '& Cinnamon',
+          image: 'aroma-cherry-cinnamon',
+          text: 'Warm, fruity and gently spiced. Subtly sweet, with cinnamon character.',
+          signature: 'Bourbon Old Fashioned',
+          drinks: 'Bourbon, Tennessee Whiskey, Irish Whiskey, Rye Whiskey, Speyside Scotch',
+          cocktails: 'Old Fashioned, Manhattan, Whiskey Sour, Boulevardier, Rum Old Fashioned',
+        },
+        {
+          n: 'II',
+          wood: 'Cherry Wood',
+          note: '& Orange',
+          image: 'aroma-cherry-orange',
+          text: 'Fruity, balanced and refreshing; gentle sweetness and citrus.',
+          signature: 'Manhattan / Old Fashioned',
+          drinks: 'Bourbon, Irish Whiskey, Speyside Scotch, Japanese Whisky, Cognac, Aged Rum',
+          cocktails: 'Old Fashioned, Manhattan, Whiskey Sour, Sidecar, Brandy Old Fashioned, Amaretto Sour',
+        },
+        {
+          n: 'III',
+          wood: 'Apple Wood',
+          note: '& Orange',
+          image: 'aroma-apple-orange',
+          text: 'Light, soft and fruity with bright orange notes.',
+          signature: 'Whiskey Sour',
+          drinks: 'Irish Whiskey, Bourbon, Canadian Whisky, Speyside Scotch, Aged Rum, Reposado Tequila',
+          cocktails: 'Whiskey Sour, Apple Whiskey Sour, Gold Rush, Whisky Highball, Margarita, Paloma',
+        },
+        {
+          n: 'IV',
+          wood: 'Oak Wood',
+          note: '& Orange',
+          image: 'aroma-oak-orange',
+          text: 'Deep, warm, distinctly woody, balanced by citrus.',
+          signature: 'Oak Smoked Old Fashioned',
+          drinks: 'Bourbon, Rye Whiskey, Single Malt Scotch, Blended Scotch, Aged Rum, Cognac',
+          cocktails: 'Old Fashioned, Rob Roy, Manhattan, Boulevardier, Sazerac, Rum Old Fashioned',
+        },
+        {
+          n: 'V',
+          wood: 'Almond Wood',
+          note: 'Mild flavour',
+          image: 'aroma-almond',
+          text: 'Delicate, gentle smoke that preserves the drink’s character. Almond wood does not necessarily impart an almond flavour.',
+          signature: 'Japanese Whisky Highball',
+          drinks: 'Irish Whiskey, Japanese Whisky, Speyside Scotch, Bourbon, Cognac, Aged Rum',
+          cocktails: 'Whisky Highball, Japanese Whisky Highball, Irish Whiskey Sour, Sidecar, Cognac Old Fashioned, Rum Sour',
+        },
+      ],
+      source: {
+        title: 'From wood to experience',
+        text: 'Produced in Türkiye from seasonal pruning branches, naturally air-dried for approximately two years. Bark and unsuitable sections are removed. The wood is cut into chips, treated with ozone, blended with selected natural fruit ingredients and packaged without direct hand contact.',
+        note: 'Ozone treatment alone is not a guarantee of sterilisation or food safety.',
+      },
+      refill: {
+        label: 'Refills',
+        title: 'Running low?',
+        text: 'Each jar provides approximately 30 smoking sessions, depending on use. Refills are available in sets of three.',
+        warranty: 'Your smoker carries a six-month mechanical warranty.',
+        cta: 'Order refills',
+        // Placeholder: opens an e-mail to us (as the FAQ says). Replace with the final refill link when it is decided.
+        href: 'mailto:contact@whiskysmokermachine.com?subject=Wood%20chip%20refills',
+        todo: 'TODO: final link for ordering wood-chip refills',
+        contactLabel: 'Support',
+      },
+    },
+
+    pairings: {
+      label: 'IV · Pairings',
+      title: 'The perfect pairing.',
+      text: 'Suggestions, not fixed rules.',
+      whiskyTitle: 'Whisky pairings',
+      whisky: [
+        ['Bourbon / Tennessee', 'Cherry & Cinnamon'],
+        ['Irish / Canadian', 'Apple & Orange'],
+        ['Speyside', 'Cherry & Orange'],
+        ['Highland / Rye', 'Oak & Orange'],
+        ['Islay / Japanese', 'Almond Mild'],
+      ],
+      cocktailTitle: 'Cocktail pairings',
+      cocktail: [
+        ['Old Fashioned', 'Cherry Cinnamon / Oak Orange'],
+        ['Manhattan', 'Cherry Orange'],
+        ['Whiskey Sour / Gold Rush', 'Apple Orange'],
+        ['Boulevardier / Rob Roy / Sazerac', 'Oak Orange'],
+        ['Sidecar', 'Cherry Orange / Almond'],
+        ['Negroni', 'Oak Orange'],
+        ['Margarita / Paloma', 'Apple Orange'],
+        ['Rum Old Fashioned', 'Cherry Cinnamon'],
+        ['Cognac Old Fashioned', 'Almond / Cherry Orange'],
+      ],
+      byWoodTitle: 'By wood',
+      drinksLabel: 'Drinks',
+      cocktailsLabel: 'Cocktails',
+      recipesTitle: 'Signature cocktails',
+      recipesSub: 'Three classic recipes, with smoke.',
+      recipes: [
+        {
+          name: 'Smoked Old Fashioned',
+          ingredients: '60 ml bourbon · 1 sugar cube or sugar syrup · 2–3 dashes Angostura bitters · large ice cube',
+          method: 'Stir bourbon, sugar and bitters. Add ice. Smoke under the dome with Cherry & Cinnamon or Oak & Orange.',
+        },
+        {
+          name: 'Smoked Manhattan',
+          ingredients: '60 ml rye whiskey · 30 ml sweet vermouth · 2 dashes Angostura bitters',
+          method: 'Stir with ice, strain into a cocktail glass, smoke with Cherry & Orange and garnish with a cocktail cherry.',
+        },
+        {
+          name: 'Smoked Whiskey Sour',
+          ingredients: '60 ml bourbon · 30 ml lemon juice · 20 ml sugar syrup · optional egg white',
+          method: 'Shake, pour into a glass and smoke with Apple & Orange.',
+        },
+      ],
+      collectionsTitle: 'Create your collection',
+      collectionsSub: 'Three jars, endless combinations.',
+      collections: [
+        { name: 'The Classic Collection', jars: 'Cherry & Cinnamon · Oak & Orange · Almond Mild', text: 'A balance of warm, deep and delicate character.' },
+        { name: 'The Fruity Collection', jars: 'Cherry & Orange · Apple & Orange · Almond Mild', text: 'Fresh and fruity aromas.' },
+        { name: 'The Bold Collection', jars: 'Oak & Orange · Cherry & Cinnamon · Cherry & Orange', text: 'Warm and pronounced character.' },
+        { name: 'The Cocktail Collection', jars: 'Apple & Orange · Cherry & Orange · Cherry & Cinnamon', text: 'A versatile selection for cocktail presentation.' },
+      ],
+      cta: { text: 'Choose your three jars when you order.', label: 'Request yours', href: '/#request' },
+    },
+
+    credit: 'Crafted by BG WOOD',
+  },
+
   legal: {
     company: 'BG Proje Danışmanlık Ltd. Şti.',
     address: 'Harbiye Caddesi No: 60, Urla, Izmir, Türkiye',
@@ -290,6 +539,7 @@ export const site = {
     instagram: { label: 'Instagram', href: 'https://www.instagram.com/whiskysmokermachine/', text: '@whiskysmokermachine' },
     email: { label: 'E-mail', href: 'mailto:contact@whiskysmokermachine.com', text: 'contact@whiskysmokermachine.com' },
     line: 'Handmade to order.',
+    handbook: { href: '/handbook/', text: 'Owner’s handbook' },
   },
 } as const;
 
