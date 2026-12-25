@@ -1,22 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Manifesto from '../components/Manifesto.astro';
-import Ritual from '../components/Ritual.astro';
-import Craft from '../components/Craft.astro';
-import Machine from '../components/Machine.astro';
-import Film from '../components/Film.astro';
-import Case from '../components/Case.astro';
-import Aromas from '../components/Aromas.astro';
-import JetBand from '../components/JetBand.astro';
-import Order from '../components/Order.astro';
-import Faq from '../components/Faq.astro';
-import Footer from '../components/Footer.astro';
+import HomePage from '../components/HomePage.astro';
 ---
 
 <Base>
   <Fragment slot="head">
+    <link rel="canonical" href="https://whiskysmokermachine.com/" />
+    <link rel="alternate" hreflang="en" href="https://whiskysmokermachine.com/" />
+    <link rel="alternate" hreflang="tr" href="https://whiskysmokermachine.com/tr/" />
+    <link rel="alternate" hreflang="x-default" href="https://whiskysmokermachine.com/" />
     <script
       type="application/ld+json"
       set:html={JSON.stringify({
@@ -96,22 +88,5 @@ import Footer from '../components/Footer.astro';
     />
   </Fragment>
 
-  <Nav />
-  <main>
-    <div class="intro">
-      <Hero />
-      <Manifesto />
-      <div class="intro__dwell" aria-hidden="true"></div>
-    </div>
-    <Ritual />
-    <Case />
-    <Film />
-    <Machine />
-    <Craft />
-    <Aromas />
-    <JetBand />
-    <Order />
-    <Faq />
-  </main>
-  <Footer />
+  <HomePage />
 </Base>

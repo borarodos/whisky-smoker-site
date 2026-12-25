@@ -1,5 +1,7 @@
 ---
-import { site } from '../content/site';
+import { siteFor } from '../content/i18n';
+
+const site = siteFor(Astro.url);
 const m = site.manifesto;
 ---
 

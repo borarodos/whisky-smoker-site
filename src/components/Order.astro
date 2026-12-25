@@ -1,8 +1,13 @@
 ---
-import { site } from '../content/site';
+import { siteFor } from '../content/i18n';
+import { site as siteEn } from '../content/site';
+
+const site = siteFor(Astro.url);
 const o = site.order;
 const f = o.form;
 const aromas = site.aromas.list;
+// The e-mail always carries the English aroma names, whichever page the request comes from.
+const mailNames = siteEn.aromas.list.map((a) => `${a.wood} ${a.note}`);
 ---
 
 <section class="order section" id="request">
@@ -84,9 +89,9 @@ const aromas = site.aromas.list;
           </legend>
           <div class="aromapick__grid">
             {
-              aromas.map((a) => (
+              aromas.map((a, i) => (
                 <label class="chip">
-                  <input type="checkbox" name="aromas" value={`${a.wood} ${a.note}`} />
+                  <input type="checkbox" name="aromas" value={mailNames[i]} />
                   <span class="chip__box">
                     <span class="chip__n">{a.n}</span>
                     <span class="chip__wood">{a.wood}</span>

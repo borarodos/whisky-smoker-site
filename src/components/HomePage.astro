@@ -1,0 +1,35 @@
+---
+/** Home page sections, shared by / (English) and /tr/ (Turkish). */
+import Nav from './Nav.astro';
+import Hero from './Hero.astro';
+import Manifesto from './Manifesto.astro';
+import Ritual from './Ritual.astro';
+import Craft from './Craft.astro';
+import Machine from './Machine.astro';
+import Film from './Film.astro';
+import Case from './Case.astro';
+import Aromas from './Aromas.astro';
+import JetBand from './JetBand.astro';
+import Order from './Order.astro';
+import Faq from './Faq.astro';
+import Footer from './Footer.astro';
+---
+
+<Nav />
+<main>
+  <div class="intro">
+    <Hero />
+    <Manifesto />
+    <div class="intro__dwell" aria-hidden="true"></div>
+  </div>
+  <Ritual />
+  <Case />
+  <Film />
+  <Machine />
+  <Craft />
+  <Aromas />
+  <JetBand />
+  <Order />
+  <Faq />
+</main>
+<Footer />

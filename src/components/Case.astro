@@ -1,6 +1,9 @@
 ---
 import Photo from './Photo.astro';
-import { site } from '../content/site';
+import { siteFor, uiFor } from '../content/i18n';
+
+const site = siteFor(Astro.url);
+const ui = uiFor(Astro.url);
 const c = site.case;
 const p = site.personal;
 ---
@@ -8,7 +11,7 @@ const p = site.personal;
 <section class="case section" id="case">
   <div class="wrap">
     <div class="case__media media" data-reveal>
-      <Photo name="case-open" alt="The open carry case with the smoker, dome and wood chips" sizes="(max-width: 1440px) 100vw, 1360px" />
+      <Photo name="case-open" alt={ui.altCase} sizes="(max-width: 1440px) 100vw, 1360px" />
     </div>
 
     <div class="case__grid">
@@ -54,13 +57,13 @@ const p = site.personal;
     <div class="personal__pair">
       <figure data-reveal>
         <div class="media personal__img personal__img--a">
-          <Photo name="case-lid" alt="The logo laser-engraved on the case lid" sizes="(max-width: 760px) 100vw, 58vw" />
+          <Photo name="case-lid" alt={ui.altLid} sizes="(max-width: 760px) 100vw, 58vw" />
         </div>
         <figcaption class="label label--dim">{p.captions[0]}</figcaption>
       </figure>
       <figure data-reveal="2">
         <div class="media personal__img personal__img--b">
-          <Photo name="plate" alt="The signed wooden plate inside the case" sizes="(max-width: 760px) 100vw, 38vw" />
+          <Photo name="plate" alt={ui.altPlate} sizes="(max-width: 760px) 100vw, 38vw" />
         </div>
         <figcaption class="label label--dim">{p.captions[1]}</figcaption>
       </figure>

@@ -8,6 +8,14 @@ export const jet = {
     alt: 'The open Whisky Smoker case being prepared in a private jet cabin',
   },
 
+  homeTr: {
+    label: 'Özel jet',
+    title: 'Kabinde viski ritüeli.',
+    text: 'Jet kiralama firmaları ve uçak sahipleri için, firma logonuzu taşıyan özel bir set.',
+    cta: 'Ayrıntılı bilgi',
+    alt: 'Özel jet kabininde hazırlanan açık Whisky Smoker çantası',
+  },
+
   en: {
     path: '/private-jet/',
     other: { lang: 'tr', href: '/ozel-jet/', text: 'Türkçe' },
@@ -73,53 +81,53 @@ export const jet = {
     other: { lang: 'en', href: '/private-jet/', text: 'English' },
     meta: {
       title: 'Özel jet misafirleri için viski ritüeli · Whisky Smoker',
-      description: 'Jet kiralama firmaları ve uçak sahibi şirketler için, ceviz ağacından elde üretilen ve firma logonuzla hazırlanan viski tütsüleme seti.',
+      description: 'Jet kiralama firmaları ve uçak sahibi şirketler için, masif cevizden el yapımı, firma logonuzu taşıyan viski tütsüleme seti.',
     },
     subject: 'Özel jet için Whisky Smoker talebi',
     home: 'Ana sayfa',
     write: 'Bize yazın',
     hero: {
       title: 'Özel jet misafirleriniz için bir viski ritüeli',
-      text: 'Whisky Smoker, Türkiye’de masif ceviz ağacından elde üretilen bir viski tütsüleme setidir. Misafiriniz, viskisinin yaklaşık üç dakikada gözlerinin önünde hazırlanışını izler.',
+      text: 'Whisky Smoker, Türkiye’de masif cevizden el işçiliğiyle yapılan bir viski tütsüleme seti. Viski yaklaşık üç dakikada, misafirinizin gözünün önünde hazırlanır.',
       cta: 'Tanıtım isteyin',
     },
     alt: {
       case: 'Özel jet kabininde açılan Whisky Smoker çantası',
       lift: 'Cam fanusu kadehin üzerinden kaldıran kabin görevlisi',
       serve: 'Ceviz gövde üzerinde dumanı tüten viski kadehi',
-      chips: 'Cam kavanozdan dökülen doğal ağaç çipsleri',
+      chips: 'Cam kavanozdan dökülen doğal ağaç talaşı',
       plate: 'Baş harfler işlenmiş ahşap plakalı Whisky Smoker çantası',
     },
     pair: [
-      ['Fanus kalkar', 'Ağacın dumanı kadehin üzerinde açılır.'],
-      ['Kadeh hazırdır', 'Viskiye odunsu ve sıcak bir aroma eklenir.'],
+      ['Fanus kalkar', 'Ağaç dumanı kadehin üzerinden süzülür.'],
+      ['Kadeh hazır', 'Viskiye sıcak, odunsu bir aroma siner.'],
     ],
     aromas: {
-      title: 'Aromayı ağaç çipsleri verir',
-      text: 'Beş aromadan üçünü seçersiniz. Bir kavanoz yaklaşık 30 kullanım sağlar.',
+      title: 'Aroma gerçek ağaçtan gelir',
+      text: 'Beş aromalı talaştan üçünü siz seçersiniz. Bir kavanoz yaklaşık 30 kullanım yeter.',
       list: [
         ['Kiraz ve tarçın', 'Sıcak, hafif tatlı ve baharatlı'],
-        ['Kiraz ve portakal', 'Yumuşak, meyvemsi, hafif narenciye'],
+        ['Kiraz ve portakal', 'Yumuşak, meyvemsi, hafif narenciyeli'],
         ['Elma ve portakal', 'Hafif, zarif ve ferah'],
-        ['Meşe ve portakal', 'Zengin, derin ve odunsu'],
-        ['Badem', 'Yumuşak ve sade'],
+        ['Meşe ve portakal', 'Yoğun, derin ve odunsu'],
+        ['Badem', 'Yumuşak ve zarif'],
       ],
       source:
-        'Çipsler Türkiye’de, mevsimlik budamadan çıkan dallardan üretilir; bunun için ağaç kesilmez. Dallar yaklaşık iki yıl doğal olarak kurutulur, doğal meyve içerikleriyle aromalandırılır.',
+        'Talaşları Türkiye’de, mevsimlik budamadan çıkan dallardan üretiyoruz; bunun için ağaç kesmiyoruz. Dallar yaklaşık iki yıl açık havada kuruyor, sonra doğal meyve içerikleriyle aromalandırılıyor.',
     },
     personal: {
-      title: 'Firma logonuzla hazırlanır',
-      text: 'Logonuz çantanın dışına ve içindeki ahşap plakaya işlenir. Set uçağınızda kalır, her misafirinize aynı özenle sunulur.',
+      title: 'Üzerinde firmanızın logosu',
+      text: 'Logonuzu çantanın dışına ve içindeki ahşap plakaya işliyoruz. Set uçağınızda kalır, misafirlerinizi firmanızın adıyla ağırlarsınız.',
       facts: [
-        ['Üretim', 'Sipariş üzerine, 10-15 gün'],
-        ['Teslimat', 'Türkiye içinde fiyata dahil'],
+        ['Üretim', 'Siparişe özel, 10–15 gün'],
+        ['Teslimat', 'Türkiye içinde kargo dahil'],
         ['Cihaz', '28 × 40 × 6 cm, yaklaşık 2 kg'],
-        ['Çanta', '63 × 33 × 13 cm, toplam 6-7 kg'],
+        ['Çanta', '63 × 33 × 13 cm, toplam 6–7 kg'],
       ],
     },
     end: {
-      title: 'Filonuz ya da uçağınız için görüşelim',
-      text: 'Kaç set düşündüğünüzü ve nasıl bir tasarım istediğinizi yazın, sizinle iletişime geçelim.',
+      title: 'Uçağınız ya da filonuz için konuşalım',
+      text: 'Kaç set düşündüğünüzü ve aklınızdaki tasarımı yazın, size dönelim.',
     },
     safety:
       'Uçakta taşınması ve kullanımı, işletmecinin onayına ve emniyet kurallarına bağlıdır. Kabin görselleri temsilîdir. Yalnızca 18 yaş ve üzeri yetişkinler içindir.',

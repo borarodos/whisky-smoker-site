@@ -1,20 +1,30 @@
 ---
-import { site } from '../content/site';
+import { langOf, siteFor, uiFor } from '../content/i18n';
+
+const site = siteFor(Astro.url);
+const ui = uiFor(Astro.url);
+const lang = langOf(Astro.url);
 ---
 
 <header class="nav" data-nav>
   <div class="nav__inner wrap">
-    <a href="#top" class="nav__mark" aria-label="Back to top">
+    <a href="#top" class="nav__mark" aria-label={ui.top}>
       <img src="/brand/whisky-smoker-logo.svg" alt="" width="620" height="384" />
     </a>
-    <nav class="nav__links" aria-label="Sections">
-      <a href="#ritual">Ritual</a>
-      <a href="#machine">Machine</a>
-      <a href="#case">Case</a>
-      <a href="#aromas">Aromas</a>
-      <a href={site.footer.handbook.href}>Handbook</a>
+    <nav class="nav__links" aria-label={ui.sections}>
+      <a href="#ritual">{ui.ritual}</a>
+      <a href="#machine">{ui.machine}</a>
+      <a href="#case">{ui.case}</a>
+      <a href="#aromas">{ui.aromas}</a>
+      <a href={site.footer.handbook.href}>{ui.handbook}</a>
     </nav>
-    <a href="#request" class="nav__cta">{site.nav.cta}</a>
+    <div class="nav__side">
+      <div class="nav__lang" role="group" aria-label={ui.language}>
+        <a href="/" lang="en" hreflang="en" aria-label="English" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+        <a href="/tr/" lang="tr" hreflang="tr" aria-label="Türkçe" aria-current={lang === 'tr' ? 'true' : undefined}>TR</a>
+      </div>
+      <a href="#request" class="nav__cta">{site.nav.cta}</a>
+    </div>
   </div>
 </header>
 
@@ -24,29 +34,16 @@ import { site } from '../content/site';
     inset: 0 0 auto;
     z-index: 50;
     padding-top: env(safe-area-inset-top);
-    opacity: 0;
-    pointer-events: none;
     background: linear-gradient(180deg, rgb(14 12 10 / 0.92), rgb(14 12 10 / 0.78));
     backdrop-filter: blur(14px) saturate(1.1);
     -webkit-backdrop-filter: blur(14px) saturate(1.1);
     border-bottom: 1px solid var(--line);
-    transition: opacity 900ms var(--ease);
+    transition: transform 700ms cubic-bezier(0.65, 0, 0.35, 1);
   }
 
-  .nav {
-    transition:
-      opacity 900ms var(--ease),
-      transform 700ms cubic-bezier(0.65, 0, 0.35, 1);
-  }
-
-  /* Tucks away while reading down, comes back as soon as you scroll up. */
+  /* Desktop: tucks away while reading down, comes back as soon as you scroll up. Phones: always there. */
   .nav.is-tucked:not(:focus-within) {
     transform: translateY(-100%);
-  }
-
-  .nav.is-on {
-    opacity: 1;
-    pointer-events: auto;
   }
 
   .nav__inner {
@@ -81,6 +78,44 @@ import { site } from '../content/site';
     color: var(--ink);
   }
 
+  .nav__side {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+
+  .nav__lang {
+    display: flex;
+  }
+
+  .nav__lang a {
+    padding: 14px 9px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    color: var(--ink-3);
+    transition: color 500ms var(--ease);
+  }
+
+  .nav__lang a + a {
+    position: relative;
+  }
+
+  .nav__lang a + a::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    height: 12px;
+    border-left: 1px solid var(--line-gold);
+    transform: translateY(-50%);
+  }
+
+  .nav__lang a:hover,
+  .nav__lang a[aria-current] {
+    color: var(--ink);
+  }
+
   .nav__cta {
     color: var(--gold);
     padding: 10px 0 10px 18px;
@@ -92,14 +127,48 @@ import { site } from '../content/site';
   }
 
   @media (max-width: 860px) {
+    .nav.is-tucked:not(:focus-within) {
+      transform: none;
+    }
+
+    /* Two rows: logo, language and order on top; the section links always visible below. */
+    .nav__inner {
+      height: var(--nav-h);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-rows: 1fr 44px;
+      gap: 0;
+    }
+
+    .nav__side {
+      gap: 14px;
+    }
+
+    .nav__cta {
+      letter-spacing: 0.16em;
+      padding: 14px 0 14px 14px;
+    }
+
     .nav__links {
-      display: none;
+      grid-column: 1 / -1;
+      grid-row: 2;
+      justify-content: space-between;
+      gap: 4px;
+      margin-inline: -4px;
+      border-top: 1px solid var(--line);
+    }
+
+    .nav__links a {
+      padding: 13px 4px;
+      font-size: clamp(10px, 2.9vw, 12px);
+      line-height: 18px;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
     }
   }
 </style>
 
 <script>
-  // Shown once the visitor is past the hero (the hero is sticky on desktop, so go by scroll depth).
   const nav = document.querySelector('[data-nav]');
   if (nav) {
     let raf = 0;
@@ -107,7 +176,6 @@ import { site } from '../content/site';
     const check = () => {
       raf = 0;
       const y = window.scrollY;
-      nav.classList.toggle('is-on', y > window.innerHeight * 0.85);
       if (Math.abs(y - lastY) > 6) {
         nav.classList.toggle('is-tucked', y > lastY && y > window.innerHeight);
         lastY = y;

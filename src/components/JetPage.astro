@@ -10,6 +10,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = jet[lang];
+const home = lang === 'tr' ? '/tr/' : '/';
 const email = 'contact@whiskysmokermachine.com';
 const mail = `mailto:${email}?subject=${encodeURIComponent(t.subject)}`;
 const url = 'https://whiskysmokermachine.com';
@@ -24,7 +25,7 @@ const url = 'https://whiskysmokermachine.com';
 
   <header class="jnav">
     <div class="wrap jnav__in">
-      <a href="/" aria-label={t.home}><img src="/brand/whisky-smoker-logo.svg" alt="" width="620" height="384" /></a>
+      <a href={home} aria-label={t.home}><img src="/brand/whisky-smoker-logo.svg" alt="" width="620" height="384" /></a>
       <div class="jnav__side">
         <a class="jnav__lang" href={t.other.href} hreflang={t.other.lang} lang={t.other.lang}>{t.other.text}</a>
         <a class="jnav__cta" href={mail}>{t.write}</a>
@@ -92,7 +93,7 @@ const url = 'https://whiskysmokermachine.com';
     <div class="wrap">
       <p>{t.safety}</p>
       <p>{site.legal.company}<br />{t.address}</p>
-      <p><a href="/">{t.home}</a> <a href="/handbook/">{t.handbook}</a> <a href="/privacy/">{t.privacy}</a></p>
+      <p><a href={home}>{t.home}</a> <a href="/handbook/">{t.handbook}</a> <a href="/privacy/">{t.privacy}</a></p>
     </div>
   </footer>
 </Base>

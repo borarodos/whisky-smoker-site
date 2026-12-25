@@ -1,6 +1,9 @@
 ---
 import Photo from './Photo.astro';
-import { site } from '../content/site';
+import { siteFor, uiFor } from '../content/i18n';
+
+const site = siteFor(Astro.url);
+const ui = uiFor(Astro.url);
 const c = site.craft;
 ---
 
@@ -11,7 +14,7 @@ const c = site.craft;
 <section class="craft" id="craft" data-craft>
   <div class="craft__stage">
     <div class="craft__media" data-craft-media>
-      <Photo name="craft" alt="Hands sanding a block of walnut" sizes="100vw" />
+      <Photo name="craft" alt={ui.altCraft} sizes="100vw" />
       <div class="craft__shade" aria-hidden="true"></div>
     </div>
     <div class="craft__copy wrap" data-craft-copy>

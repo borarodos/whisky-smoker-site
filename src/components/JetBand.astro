@@ -2,7 +2,9 @@
 /** Home page band that leads to the private aviation page. */
 import Photo from './Photo.astro';
 import { jet } from '../content/jet';
-const j = jet.home;
+import { langOf } from '../content/i18n';
+const lang = langOf(Astro.url);
+const j = lang === 'tr' ? jet.homeTr : jet.home;
 ---
 
 <section class="jetband" id="private-aviation">
@@ -14,7 +16,7 @@ const j = jet.home;
       <p class="label" data-reveal>{j.label}</p>
       <h2 class="title" data-reveal="2">{j.title}</h2>
       <p class="jetband__text" data-reveal="3">{j.text}</p>
-      <a class="btn" href={jet.en.path}>{j.cta}</a>
+      <a class="btn" href={jet[lang].path}>{j.cta}</a>
     </div>
   </div>
 </section>

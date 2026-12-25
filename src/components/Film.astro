@@ -3,7 +3,10 @@ import { getImage } from 'astro:assets';
 import Photo from './Photo.astro';
 // A frame from the film itself (scripts/encode-film.sh writes it): the smoke-filled dome.
 import poster from '../assets/photos/film-poster-frame.jpg';
-import { site } from '../content/site';
+import { siteFor, uiFor } from '../content/i18n';
+
+const site = siteFor(Astro.url);
+const ui = uiFor(Astro.url);
 const f = site.film;
 const posterImg = await getImage({ src: poster, width: 1920, format: 'webp' });
 const ready = Boolean(f.src);
@@ -17,7 +20,7 @@ const ready = Boolean(f.src);
     <div class="film__shade" aria-hidden="true"></div>
     <div class="film__ui wrap">
       <p class="label" data-reveal>{f.label}</p>
-      <button class="film__play" type="button" aria-label="Play the film" disabled={!ready} data-reveal="2">
+      <button class="film__play" type="button" aria-label={ui.play} disabled={!ready} data-reveal="2">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"></path></svg>
       </button>
       <h2 class="title film__title" data-reveal="3">{f.title}</h2>

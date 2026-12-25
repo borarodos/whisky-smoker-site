@@ -1,5 +1,8 @@
 ---
-import { site } from '../content/site';
+import { siteFor, uiFor } from '../content/i18n';
+
+const site = siteFor(Astro.url);
+const ui = uiFor(Astro.url);
 const m = site.machine;
 ---
 
@@ -16,7 +19,7 @@ const m = site.machine;
         loop
         preload="none"
         disablepictureinpicture
-        aria-label="Smoke filling the glass dome on the walnut smoker"
+        aria-label={ui.altMachine}
         data-machine-video></video>
     </div>
     <div class="machine__body">

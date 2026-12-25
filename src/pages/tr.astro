@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import HomePage from '../components/HomePage.astro';
+import { siteTr } from '../content/site.tr';
+---
+
+<Base lang="tr" title={siteTr.meta.title} description={siteTr.meta.description}>
+  <Fragment slot="head">
+    <link rel="canonical" href="https://whiskysmokermachine.com/tr/" />
+    <link rel="alternate" hreflang="en" href="https://whiskysmokermachine.com/" />
+    <link rel="alternate" hreflang="tr" href="https://whiskysmokermachine.com/tr/" />
+    <link rel="alternate" hreflang="x-default" href="https://whiskysmokermachine.com/" />
+  </Fragment>
+
+  <HomePage />
+</Base>

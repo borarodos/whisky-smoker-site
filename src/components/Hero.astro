@@ -2,7 +2,10 @@
 import { getImage } from 'astro:assets';
 import desktopPoster from '../assets/hero/hero-desktop-poster.jpg';
 import mobilePoster from '../assets/hero/hero-mobile-poster.jpg';
-import { site } from '../content/site';
+import { siteFor, uiFor } from '../content/i18n';
+
+const site = siteFor(Astro.url);
+const ui = uiFor(Astro.url);
 
 // Art-directed poster: shown first (LCP), the video fades in over it later.
 const widthsD = [960, 1440, 1920];
@@ -58,7 +61,6 @@ const [lineHead, ...lineRest] = h.line.split(/(?<=\.)\s+/);
     <div class="hero__exit" data-hero-exit>
       <h1 class="hero__logo">
         <picture>
-          <source media={portrait} srcset="/brand/whisky-smoker-logo.svg" width="620" height="384" />
           <img src="/brand/whisky-smoker-wordmark.svg" alt="Whisky Smoker · Premium Edition" width="620" height="73" />
         </picture>
       </h1>
@@ -69,7 +71,7 @@ const [lineHead, ...lineRest] = h.line.split(/(?<=\.)\s+/);
     </div>
   </div>
 
-  <a class="hero__scroll" href="#manifesto" aria-label="Scroll">
+  <a class="hero__scroll" href="#manifesto" aria-label={ui.scroll}>
     <span></span>
   </a>
 </section>
@@ -244,7 +246,7 @@ const [lineHead, ...lineRest] = h.line.split(/(?<=\.)\s+/);
     }
   }
 
-  /* Portrait / phones: logo up top over a soft shade, copy on the dark board front. */
+  /* Portrait / phones: the menu carries the logo; name and copy sit on the dark board front. */
   @media (max-aspect-ratio: 4/5) {
     /* The film sits in the upper part; the copy gets its own dark band below the board. */
     .hero {
@@ -269,7 +271,8 @@ const [lineHead, ...lineRest] = h.line.split(/(?<=\.)\s+/);
 
     .hero__inner {
       padding-inline: var(--gutter);
-      padding-top: max(28px, env(safe-area-inset-top));
+      /* clears the fixed menu (Nav.astro) */
+      padding-top: calc(var(--nav-h) + 18px + env(safe-area-inset-top));
       padding-bottom: max(40px, env(safe-area-inset-bottom));
       text-align: center;
     }
@@ -277,8 +280,9 @@ const [lineHead, ...lineRest] = h.line.split(/(?<=\.)\s+/);
     .hero__exit {
       height: 100%;
       width: 100%;
-      justify-content: space-between;
+      justify-content: flex-end;
       align-items: center;
+      gap: 20px;
     }
 
     .hero__logo,
@@ -302,7 +306,7 @@ const [lineHead, ...lineRest] = h.line.split(/(?<=\.)\s+/);
     }
 
     .hero__logo {
-      width: min(46vw, 200px);
+      width: min(62vw, 260px);
     }
 
     .hero__copy {
