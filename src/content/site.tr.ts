@@ -68,8 +68,8 @@ export const siteTr = {
     note: 'Siyah taşıma çantasının kapağında lazerle işlenmiş logo, içinde koruyucu sünger var. Mekanizmayı T biçimli metal kollarından tutup ceviz gövdeden çıkarırsınız.',
     gallery: [
       { image: 'case-closed', alt: 'Kapağında Whisky Smoker logosu olan kapalı siyah taşıma çantası' },
-      { image: 'case-board-detail', alt: 'T biçimli metal kollarıyla ceviz gövde ve kapaktaki imzalı plaka' },
-      { image: 'case-open-full', alt: 'Ceviz cihaz, cam fanus, talaş kavanozları ve imzalı plakayla açık çanta' },
+      { image: 'case-board-detail', alt: 'T biçimli metal kollarıyla ceviz gövde ve kapakta baş harfler işlenmiş ceviz plaka' },
+      { image: 'case-open-full', alt: 'Ceviz cihaz, cam fanus, talaş kavanozları ve imzalı ceviz plakayla açık çanta' },
     ],
   },
 

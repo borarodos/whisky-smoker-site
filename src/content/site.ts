@@ -97,8 +97,8 @@ export const site = {
     note: 'A black carry case with the logo laser-engraved on the lid, foam-lined inside. T-shaped metal handles lift the mechanism out of its walnut housing.',
     gallery: [
       { image: 'case-closed', alt: 'The closed black carry case with the Whisky Smoker logo on the lid' },
-      { image: 'case-board-detail', alt: 'The walnut smoker board with its T-shaped metal handles and the signed plate in the lid' },
-      { image: 'case-open-full', alt: 'The open carry case with the walnut smoker, glass dome, wood chip jars and signed plate' },
+      { image: 'case-board-detail', alt: 'The walnut smoker board with its T-shaped metal handles and the walnut plate engraved with initials in the lid' },
+      { image: 'case-open-full', alt: 'The open carry case with the walnut smoker, glass dome, wood chip jars and the signed walnut plate' },
     ],
   },
 
