@@ -7,11 +7,11 @@ import '@fontsource-variable/jost';
 import '../styles/global.css';
 import { site } from '../content/site';
 
-const { title = site.meta.title, description = site.meta.description } = Astro.props;
+const { title = site.meta.title, description = site.meta.description, lang = 'en' } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

@@ -1,0 +1,61 @@
+---
+/** Home page band that leads to the private aviation page. */
+import Photo from './Photo.astro';
+import { jet } from '../content/jet';
+const j = jet.home;
+---
+
+<section class="jetband" id="private-aviation">
+  <div class="wrap jetband__in">
+    <div class="media jetband__img" data-reveal>
+      <Photo name="jet-case" alt={j.alt} sizes="(max-width: 860px) 100vw, 45vw" />
+    </div>
+    <div class="jetband__copy">
+      <p class="label" data-reveal>{j.label}</p>
+      <h2 class="title" data-reveal="2">{j.title}</h2>
+      <p class="jetband__text" data-reveal="3">{j.text}</p>
+      <a class="btn" href={jet.en.path}>{j.cta}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .jetband {
+    border-top: 1px solid var(--line);
+    padding-block: clamp(72px, 10vw, 150px);
+  }
+
+  .jetband__in {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(36px, 7vw, 112px);
+    align-items: center;
+  }
+
+  .jetband__img {
+    aspect-ratio: 896 / 1020;
+    max-height: 78vh;
+    width: 100%;
+  }
+
+  .jetband__copy {
+    display: grid;
+    gap: 24px;
+    justify-items: start;
+  }
+
+  .jetband__copy > * {
+    margin: 0;
+  }
+
+  .jetband__text {
+    max-width: 44ch;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 860px) {
+    .jetband__in {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
