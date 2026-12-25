@@ -38,11 +38,11 @@ const lang = langOf(Astro.url);
     backdrop-filter: blur(14px) saturate(1.1);
     -webkit-backdrop-filter: blur(14px) saturate(1.1);
     border-bottom: 1px solid var(--line);
-    transition: transform 700ms cubic-bezier(0.65, 0, 0.35, 1);
+    transition: transform 380ms cubic-bezier(0.65, 0, 0.35, 1);
   }
 
-  /* Desktop: tucks away while reading down, comes back as soon as you scroll up. Phones: always there. */
-  .nav.is-tucked:not(:focus-within) {
+  /* Out of the way while the page is moving, back as soon as it stops (all screen sizes). */
+  .nav.is-tucked:not(:has(:focus-visible)) {
     transform: translateY(-100%);
   }
 
@@ -127,13 +127,9 @@ const lang = langOf(Astro.url);
   }
 
   @media (max-width: 860px) {
-    /* Always on screen here, so headings passing underneath must not show through. */
+    /* Back over the content whenever scrolling stops, so headings passing underneath must not show through. */
     .nav {
       background: rgb(14 12 10 / 0.98);
-    }
-
-    .nav.is-tucked:not(:focus-within) {
-      transform: none;
     }
 
     /* Two rows: logo, language and order on top; the section links always visible below. */
@@ -174,19 +170,25 @@ const lang = langOf(Astro.url);
 </style>
 
 <script>
+  // Hidden while scrolling, shown again once the page has been still for a moment.
   const nav = document.querySelector('[data-nav]');
   if (nav) {
-    let raf = 0;
+    const IDLE = 300;
     let lastY = window.scrollY;
-    const check = () => {
-      raf = 0;
-      const y = window.scrollY;
-      if (Math.abs(y - lastY) > 6) {
-        nav.classList.toggle('is-tucked', y > lastY && y > window.innerHeight);
+    let timer = 0;
+    window.addEventListener(
+      'scroll',
+      () => {
+        const y = window.scrollY;
+        // Tiny shifts (address bar, the slow tail of smooth scrolling) don't count as scrolling.
+        if (Math.abs(y - lastY) < 6) return;
         lastY = y;
-      }
-    };
-    window.addEventListener('scroll', () => (raf ||= requestAnimationFrame(check)), { passive: true });
-    check();
+        // Always there at the very top.
+        nav.classList.toggle('is-tucked', y >= 40);
+        clearTimeout(timer);
+        timer = window.setTimeout(() => nav.classList.remove('is-tucked'), IDLE);
+      },
+      { passive: true },
+    );
   }
 </script>
