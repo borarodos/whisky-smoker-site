@@ -170,7 +170,7 @@ export const site = {
     title: 'Made to order.',
     // For now the form is the only way to order. When the online shop opens, add its link here.
     text: 'To order, fill in the request form. We will contact you personally to complete your order.',
-    price: { from: 'From', value: '$750', note: 'USD · approx. 35,000 TL' },
+    price: { from: 'From', value: '$1,000', note: 'USD' },
     delivery: { figure: '10–15', unit: 'days', text: 'Made and delivered.' },
     express: 'Express service: +10% on the price. Your smoker is ready for shipment within 2 business days.',
     shipping: [
