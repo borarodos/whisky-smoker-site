@@ -127,6 +127,11 @@ const lang = langOf(Astro.url);
   }
 
   @media (max-width: 860px) {
+    /* Always on screen here, so headings passing underneath must not show through. */
+    .nav {
+      background: rgb(14 12 10 / 0.98);
+    }
+
     .nav.is-tucked:not(:focus-within) {
       transform: none;
     }
